@@ -1,0 +1,68 @@
+INCLUSION
+  chb01: 7 of 7 seizure files present -> included
+  chb02: 3 of 3 seizure files present -> included
+  chb03: 7 of 7 seizure files present -> included
+  chb04: 3 of 3 seizure files present -> included
+  chb05: 5 of 5 seizure files present -> included
+  chb06: 7 of 7 seizure files present -> included
+  chb07: 3 of 3 seizure files present -> included
+  chb08: 5 of 5 seizure files present -> included
+  chb09: 3 of 3 seizure files present -> included
+  chb10: 7 of 7 seizure files present -> included
+included patients: 10 ['chb01', 'chb02', 'chb03', 'chb04', 'chb05', 'chb06', 'chb07', 'chb08', 'chb09', 'chb10']
+
+BASELINE RULE (interictal windows kept / total)
+  chb01: 873 of 1080
+  chb02: 1080 of 1080
+  chb03: 860 of 1080
+  chb04: 4319 of 4319
+  chb05: 1081 of 1081
+  chb06: 3727 of 4320
+  chb07: 4321 of 4321
+  chb08: 664 of 1080
+  chb09: 3681 of 3681
+  chb10: 2162 of 2162
+
+========== 2-20 Hz (primary) ==========
+label    ictal  interictal  preictal
+patient                             
+chb01     2.91        2.02      2.49
+chb02     1.50        1.69      1.49
+chb03     1.83        2.10      2.02
+chb04     1.72        1.82      1.50
+chb05     1.51        2.08      2.54
+chb06     1.91        2.12      1.87
+chb07     1.53        2.04      1.89
+chb08     2.74        2.62      1.66
+chb09     1.58        0.77      1.33
+chb10     1.91        2.89      2.94
+ictal - interictal per patient: {'chb01': 0.88, 'chb02': -0.19, 'chb03': -0.27, 'chb04': -0.09, 'chb05': -0.56, 'chb06': -0.21, 'chb07': -0.51, 'chb08': 0.13, 'chb09': 0.82, 'chb10': -0.98}
+   positive in 3 of 10 patients | median -0.20 | Wilcoxon p = 0.432
+preictal - interictal per patient: {'chb01': 0.47, 'chb02': -0.2, 'chb03': -0.08, 'chb04': -0.31, 'chb05': 0.47, 'chb06': -0.25, 'chb07': -0.15, 'chb08': -0.96, 'chb09': 0.56, 'chb10': 0.05}
+   positive in 4 of 10 patients | median -0.11 | Wilcoxon p = 0.846
+within-file ictal - preictal: 50 seizure files | steeper in 24
+   per-patient mean: {'chb01': 0.4, 'chb02': 0.14, 'chb03': -0.23, 'chb04': 0.5, 'chb05': -1.07, 'chb06': -0.01, 'chb07': -0.29, 'chb08': 1.07, 'chb09': 0.12, 'chb10': -1.09}
+   patients with positive mean: 5 of 10 | median 0.06 | Wilcoxon p = 0.922
+
+========== 2-40 Hz (sensitivity) ==========
+label    ictal  interictal  preictal
+patient                             
+chb01     2.08        1.39      2.75
+chb02     1.61        0.87      1.26
+chb03     1.34        2.20      1.79
+chb04     0.78        1.63      1.21
+chb05     1.79        1.16      2.12
+chb06     1.83        2.45      1.75
+chb07     1.42        1.58      1.32
+chb08     1.61        2.29      0.86
+chb09     1.61        1.41      1.43
+chb10     2.06        1.99      2.13
+ictal - interictal per patient: {'chb01': 0.7, 'chb02': 0.74, 'chb03': -0.86, 'chb04': -0.85, 'chb05': 0.63, 'chb06': -0.62, 'chb07': -0.16, 'chb08': -0.68, 'chb09': 0.2, 'chb10': 0.07}
+   positive in 5 of 10 patients | median -0.04 | Wilcoxon p = 0.770
+preictal - interictal per patient: {'chb01': 1.36, 'chb02': 0.39, 'chb03': -0.41, 'chb04': -0.42, 'chb05': 0.96, 'chb06': -0.7, 'chb07': -0.26, 'chb08': -1.43, 'chb09': 0.02, 'chb10': 0.14}
+   positive in 5 of 10 patients | median -0.12 | Wilcoxon p = 0.770
+within-file ictal - preictal: 50 seizure files | steeper in 27
+   per-patient mean: {'chb01': -0.86, 'chb02': 0.31, 'chb03': -0.46, 'chb04': 0.22, 'chb05': -0.26, 'chb06': 0.07, 'chb07': 0.15, 'chb08': 0.71, 'chb09': 0.21, 'chb10': -0.21}
+   patients with positive mean: 6 of 10 | median 0.11 | Wilcoxon p = 1.000
+
+Saved results/patient_level.csv and results/seizure_level.csv

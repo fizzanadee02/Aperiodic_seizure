@@ -1,0 +1,209 @@
+80 files to process
+[Parallel(n_jobs=2)]: Using backend LokyBackend with 2 concurrent workers.
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done   1 tasks      | elapsed:   18.9s
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done   4 tasks      | elapsed:   33.7s
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done   9 tasks      | elapsed:  1.2min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  14 tasks      | elapsed:  2.1min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  21 tasks      | elapsed:  3.0min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  28 tasks      | elapsed:  5.6min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  37 tasks      | elapsed:  8.1min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  46 tasks      | elapsed: 12.0min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  57 tasks      | elapsed: 16.6min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  68 tasks      | elapsed: 20.9min
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+D:\Personel\Projects\stroke\P1\P1\Aperiodic-seizure\src\extract_features.py:61: RuntimeWarning: Channel names are not unique, found duplicates for: {'T8-P8'}. Applying running numbers for duplicates.
+  raw = mne.io.read_raw_edf(edf_path, preload=True, verbose=False)
+[Parallel(n_jobs=2)]: Done  80 out of  80 | elapsed: 23.6min finished
+
+Skipped files: none
+Windows with failed fits: 0 of 33091
+                   exponent       exponent_wide          r2      
+                      count  mean         count  mean count  mean
+patient label                                                    
+chb01   ictal            44  2.93            44  2.02    44  0.97
+        interictal     1080  2.04          1080  1.51  1080  0.93
+        preictal        982  2.61           982  2.78   982  0.97
+chb02   ictal            17  1.61            17  1.58    17  0.92
+        interictal     1080  1.64          1080  0.85  1080  0.94
+        preictal        371  1.55           371  1.27   371  0.86
+chb03   ictal            42  1.91            42  1.21    42  0.95
+        interictal     1080  2.13          1080  2.13  1080  0.95
+        preictal        861  1.99           861  1.66   861  0.91
+chb04   ictal            38  1.40            38  1.02    38  0.85
+        interictal     4319  1.76          4319  1.58  4319  0.94
+        preictal        704  1.30           704  1.10   704  0.86
+chb05   ictal            55  1.35            55  1.64    55  0.94
+        interictal     1081  2.03          1081  1.15  1081  0.94
+        preictal        686  2.47           686  1.99   686  0.98
+chb06   ictal            17  1.88            17  1.87    17  0.96
+        interictal     4320  2.09          4320  2.23  4320  0.96
+        preictal       1508  1.90          1508  1.76  1508  0.96
+chb07   ictal            33  1.43            33  1.32    33  0.92
+        interictal     4321  2.01          4321  1.71  4321  0.96
+        preictal        538  1.79           538  1.25   538  0.95
+chb08   ictal            92  2.71            92  1.64    92  0.97
+        interictal     1080  2.41          1080  2.04  1080  0.95
+        preictal        896  1.65           896  0.86   896  0.89
+chb09   ictal            28  1.29            28  1.41    28  0.95
+        interictal     3681  0.97          3681  1.52  3681  0.91
+        preictal        716  1.43           716  1.41   716  0.95
+chb10   ictal            47  1.84            47  1.99    47  0.96
+        interictal     2162  2.79          2162  2.06  2162  0.97
+        preictal       1212  2.85          1212  2.16  1212  0.97

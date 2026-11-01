@@ -224,3 +224,4 @@ data/
 *.npy
 .ipynb_checkpoints/
 .venv/
+*.part
