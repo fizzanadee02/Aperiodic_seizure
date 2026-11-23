@@ -225,3 +225,4 @@ data/
 .ipynb_checkpoints/
 .venv/
 *.part
+__pycache__/

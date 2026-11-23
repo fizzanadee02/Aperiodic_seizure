@@ -3,16 +3,13 @@ channels:
   - conda-forge
 dependencies:
   - python=3.11
-  - numpy
-  - scipy
-  - pandas
-  - matplotlib
-  - seaborn
-  - scikit-learn
-  - jupyter
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - pandas=3.0.6
+  - matplotlib-base=3.11.2
+  - joblib
   - pip
   - pip:
-      - mne
-      - specparam
-      - statsmodels
-
+      - mne==1.13.2
+      - specparam==2.0.0rc7
+      - statsmodels==0.15.0
