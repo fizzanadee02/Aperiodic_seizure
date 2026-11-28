@@ -1,6 +1,6 @@
 # Aperiodic EEG activity across seizure states: a simulation-guided study
 
-Manuscript in preparation. 10 CHB-MIT patients, 80 recordings, 55 seizures.
+10 CHB-MIT patients, 80 recordings, 55 seizures.
 
 ## Question
 Does the aperiodic exponent of scalp EEG track excitation-inhibition (E-I) balance or distinguish seizure states?
