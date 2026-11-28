@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, rankdata, pearsonr
 from common import RESULTS, log_output

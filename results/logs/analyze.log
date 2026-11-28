@@ -1,0 +1,353 @@
+features: results/chbmit_features.csv
+
+========== OVERVIEW ==========
+patients: ['chb01', 'chb02', 'chb03', 'chb04', 'chb05', 'chb06', 'chb07', 'chb08', 'chb09', 'chb10'] | windows: 33051
+                    windows  exp_2_20  exp_2_40    r2
+patient label                                        
+chb01   ictal            44      2.91      2.08  0.98
+        interictal     1080      2.07      1.49  0.95
+        preictal        982      2.49      2.75  0.97
+chb02   ictal            17      1.50      1.61  0.93
+        interictal     1080      1.69      0.87  0.96
+        preictal        371      1.49      1.26  0.93
+chb03   ictal            42      1.83      1.34  0.96
+        interictal     1080      2.09      2.18  0.97
+        preictal        861      2.02      1.79  0.95
+chb04   ictal            38      1.72      0.78  0.92
+        interictal     4319      1.82      1.63  0.96
+        preictal        664      1.43      1.16  0.92
+chb05   ictal            55      1.51      1.79  0.94
+        interictal     1081      2.08      1.16  0.96
+        preictal        686      2.54      2.12  0.98
+chb06   ictal            17      1.91      1.83  0.97
+        interictal     4320      2.13      2.45  0.98
+        preictal       1508      1.87      1.75  0.97
+chb07   ictal            33      1.53      1.42  0.95
+        interictal     4321      2.04      1.58  0.97
+        preictal        538      1.89      1.32  0.97
+chb08   ictal            92      2.74      1.61  0.98
+        interictal     1080      2.69      2.55  0.99
+        preictal        896      1.66      0.86  0.92
+chb09   ictal            28      1.58      1.61  0.96
+        interictal     3681      0.77      1.41  0.91
+        preictal        716      1.33      1.43  0.96
+chb10   ictal            47      1.91      2.06  0.97
+        interictal     2162      2.89      1.99  0.98
+        preictal       1212      2.94      2.13  0.99
+
+per patient (seizure files / seizures with ictal windows / all files):
+         seizure_files  seizures  all_files
+patient                                    
+chb01                7         7         10
+chb02                3         3          6
+chb03                7         7         10
+chb04                3         4          6
+chb05                5         5          8
+chb06                7        10         10
+chb07                3         3          6
+chb08                5         5          8
+chb09                3         4          6
+chb10                7         7         10
+failed fits: 2-20 Hz 0 | 2-40 Hz 0 of 33051
+INCLUSION
+  chb01: 7 of 7 seizure files usable -> included
+  chb02: 3 of 3 seizure files usable -> included
+  chb03: 7 of 7 seizure files usable -> included
+  chb04: 3 of 3 seizure files usable -> included
+  chb05: 5 of 5 seizure files usable -> included
+  chb06: 7 of 7 seizure files usable -> included
+  chb07: 3 of 3 seizure files usable -> included
+  chb08: 5 of 5 seizure files usable -> included
+  chb09: 3 of 3 seizure files usable -> included
+  chb10: 7 of 7 seizure files usable -> included
+included patients: 10 ['chb01', 'chb02', 'chb03', 'chb04', 'chb05', 'chb06', 'chb07', 'chb08', 'chb09', 'chb10']
+
+TIME CHECK
+  file start times are in order and do not overlap
+
+BASELINE RULE (interictal windows kept / total)
+  chb01: 873 of 1080
+  chb02: 1080 of 1080
+  chb03: 860 of 1080
+  chb04: 4319 of 4319
+  chb05: 1081 of 1081
+  chb06: 3727 of 4320
+  chb07: 4321 of 4321
+  chb08: 664 of 1080
+  chb09: 3681 of 3681
+  chb10: 2162 of 2162
+
+========== FIT QUALITY BY STATE (R2 check 1; threshold 0.8) ==========
+            windows  median R2 2-20  % R2<0.8 2-20  median R2 2-40  % R2<0.8 2-40  % at 4-peak cap 2-20  % at 4-peak cap 2-40
+state                                                                                                                        
+ictal           413            0.96           3.63            0.96           7.26                 41.65                 52.78
+interictal    22768            0.97           3.29            0.96          18.00                 49.02                 60.69
+preictal       8434            0.97           6.30            0.94          21.61                 42.44                 53.28
+
+median R2 (2-20 Hz) per patient:
+label    ictal  preictal  ictal - preictal
+patient                                   
+chb01     0.98      0.97              0.01
+chb02     0.93      0.93             -0.00
+chb03     0.96      0.95              0.01
+chb04     0.92      0.92              0.00
+chb05     0.94      0.98             -0.04
+chb06     0.97      0.97             -0.00
+chb07     0.95      0.97             -0.02
+chb08     0.98      0.92              0.06
+chb09     0.96      0.96              0.00
+chb10     0.97      0.99             -0.02
+if ictal fits are much worse than preictal fits, part of an 'exponent change' may be fitting failure
+
+========== 2-20 Hz (primary) ==========
+label    ictal  interictal  preictal
+patient                             
+chb01     2.91        2.02      2.49
+chb02     1.50        1.69      1.49
+chb03     1.83        2.10      2.02
+chb04     1.72        1.82      1.43
+chb05     1.51        2.08      2.54
+chb06     1.91        2.12      1.87
+chb07     1.53        2.04      1.89
+chb08     2.74        2.62      1.66
+chb09     1.58        0.77      1.33
+chb10     1.91        2.89      2.94
+ictal - seizure-free, per patient: positive in 3 of 10 | median -0.20 | Wilcoxon p = 0.432
+preictal - seizure-free, per patient: positive in 4 of 10 | median -0.11 | Wilcoxon p = 0.846
+ictal - preictal, per seizure: 55 seizures, up in 24
+per patient:
+         mean  median  seizures  seizures_up
+patient                                     
+chb01    0.40    0.50         7            5
+chb02    0.14    0.13         3            2
+chb03   -0.23   -0.00         7            3
+chb04    0.28   -0.11         4            2
+chb05   -1.07   -1.13         5            0
+chb06   -0.06   -0.02        10            4
+chb07   -0.29   -0.25         3            0
+chb08    1.07    0.97         5            5
+chb09    0.18    0.39         4            3
+chb10   -1.09   -1.17         7            0
+mixed model: 55 seizures, 10 patients | mean change -0.07 [95% CI -0.48, +0.34], p = 0.738 | between-patient SD 0.62, within SD 0.51, ICC 0.59, patient effect p = 2.35e-07
+
+========== 2-40 Hz (sensitivity) ==========
+label    ictal  interictal  preictal
+patient                             
+chb01     2.08        1.39      2.75
+chb02     1.61        0.87      1.26
+chb03     1.34        2.20      1.79
+chb04     0.78        1.63      1.16
+chb05     1.79        1.16      2.12
+chb06     1.83        2.45      1.75
+chb07     1.42        1.58      1.32
+chb08     1.61        2.29      0.86
+chb09     1.61        1.41      1.43
+chb10     2.06        1.99      2.13
+ictal - seizure-free, per patient: positive in 5 of 10 | median -0.04 | Wilcoxon p = 0.770
+preictal - seizure-free, per patient: positive in 5 of 10 | median -0.12 | Wilcoxon p = 0.770
+ictal - preictal, per seizure: 55 seizures, up in 28
+per patient:
+         mean  median  seizures  seizures_up
+patient                                     
+chb01   -0.86   -0.33         7            1
+chb02    0.31    0.40         3            2
+chb03   -0.46   -0.27         7            2
+chb04   -0.18   -0.31         4            2
+chb05   -0.26   -0.73         5            2
+chb06    0.00    0.08        10            6
+chb07    0.15    0.15         3            2
+chb08    0.71    0.83         5            5
+chb09    0.20    0.22         4            3
+chb10   -0.21   -0.26         7            3
+mixed model: 55 seizures, 10 patients | mean change -0.09 [95% CI -0.37, +0.19], p = 0.520 | between-patient SD 0.33, within SD 0.69, ICC 0.19, patient effect p = 0.0561
+
+========== offset, 2-20 Hz fit ==========
+label    ictal  interictal  preictal
+patient                             
+chb01    -7.56       -9.09     -8.79
+chb02    -8.28       -9.28     -9.29
+chb03    -8.22       -9.64     -9.50
+chb04    -8.89       -9.85    -10.11
+chb05    -7.89       -8.69     -8.28
+chb06    -8.30       -8.12     -8.28
+chb07    -8.03       -9.10     -8.89
+chb08    -7.71       -8.59     -9.01
+chb09    -7.44       -9.72     -9.25
+chb10    -7.94       -8.04     -7.95
+ictal - seizure-free, per patient: positive in 9 of 10 | median +0.98 | Wilcoxon p = 0.006
+preictal - seizure-free, per patient: positive in 6 of 10 | median +0.11 | Wilcoxon p = 0.492
+ictal - preictal, per seizure: 55 seizures, up in 45
+per patient:
+         mean  median  seizures  seizures_up
+patient                                     
+chb01    1.14    1.28         7            7
+chb02    0.95    0.97         3            3
+chb03    1.16    1.11         7            7
+chb04    1.34    1.28         4            4
+chb05    0.57    0.59         5            5
+chb06   -0.07   -0.10        10            4
+chb07    1.02    1.20         3            3
+chb08    1.29    1.25         5            5
+chb09    1.62    1.91         4            4
+chb10   -0.07   -0.03         7            3
+mixed model: 55 seizures, 10 patients | mean change +0.89 [95% CI +0.52, +1.25], p = 0.000 | between-patient SD 0.56, within SD 0.40, ICC 0.66, patient effect p = 1.74e-10
+
+========== SENSITIVITY: do the results survive? (R2 checks 2 and 3, muscle artefact) ==========
+windows flagged as muscle artefact (30-45 Hz spectrum flatter than 97.5% of the patient's seizure-free windows; about 2.5% of seizure-free windows by construction):
+  ictal: 6.1% | preictal: 5.0% | interictal: 2.5%
+              measure                                analysis  seizures  patients   mean  ci_low  ci_high   icc  p_patient_effect patients_same_direction
+    2-20 Hz (primary)                                    main        55        10 -0.070  -0.482    0.342 0.594             0.000                10 of 10
+    2-20 Hz (primary)               no muscle-flagged windows        53        10 -0.088  -0.502    0.326 0.694             0.000                 9 of 10
+    2-20 Hz (primary)                      multitaper spectra        55        10 -0.083  -0.473    0.308 0.572             0.000                10 of 10
+    2-20 Hz (primary)                   up to 8 peaks per fit        55        10 -0.060  -0.483    0.363 0.603             0.000                10 of 10
+    2-20 Hz (primary)                          R2 >= 0.8 only        55        10 -0.093  -0.492    0.305 0.692             0.000                10 of 10
+    2-20 Hz (primary) vs seizure-free baseline (not preictal)        55        10 -0.093  -0.489    0.304 0.817             0.000                 9 of 10
+2-40 Hz (sensitivity)                                    main        55        10 -0.093  -0.375    0.190 0.187             0.056                10 of 10
+2-40 Hz (sensitivity)               no muscle-flagged windows        53        10 -0.065  -0.309    0.178 0.177             0.102                10 of 10
+2-40 Hz (sensitivity)                      multitaper spectra        55        10 -0.098  -0.369    0.173 0.174             0.075                10 of 10
+2-40 Hz (sensitivity)                   up to 8 peaks per fit        55        10 -0.107  -0.387    0.172 0.190             0.059                 9 of 10
+2-40 Hz (sensitivity)                          R2 >= 0.8 only        55        10 -0.064  -0.347    0.219 0.242             0.020                 8 of 10
+2-40 Hz (sensitivity) vs seizure-free baseline (not preictal)        55        10 -0.091  -0.467    0.284 0.635             0.000                 4 of 10
+  offset, 2-20 Hz fit                                    main        55        10  0.885   0.520    1.251 0.665             0.000                10 of 10
+  offset, 2-20 Hz fit               no muscle-flagged windows        53        10  0.869   0.506    1.232 0.673             0.000                10 of 10
+  offset, 2-20 Hz fit                      multitaper spectra        55        10  0.889   0.523    1.255 0.669             0.000                10 of 10
+  offset, 2-20 Hz fit                   up to 8 peaks per fit        55        10  0.904   0.527    1.281 0.670             0.000                10 of 10
+  offset, 2-20 Hz fit                          R2 >= 0.8 only        55        10  0.820   0.471    1.168 0.654             0.000                10 of 10
+  offset, 2-20 Hz fit vs seizure-free baseline (not preictal)        55        10  1.005   0.570    1.440 0.922             0.000                 9 of 10
+read: the claim holds if, in every row, the patient effect stays clear (high ICC, small p) and most patients keep the direction they have in the main analysis
+
+exponent change (2-20 Hz) per patient by baseline, and how the two baselines differ in state:
+         vs preictal  vs seizure-free  preictal - seizure-free, delta/beta
+patient                                                                   
+chb01           0.40             0.98                                 0.35
+chb02           0.14             0.09                                -0.03
+chb03          -0.23            -0.26                                -0.27
+chb04           0.28            -0.33                                -0.26
+chb05          -1.07            -0.64                                 0.44
+chb06          -0.06            -0.23                                -0.21
+chb07          -0.29            -0.46                                -0.12
+chb08           1.07             0.12                                -1.01
+chb09           0.18             0.88                                 0.40
+chb10          -1.09            -1.06                                 0.06
+a patient whose direction changes with the baseline, and whose baselines differ in state, has a baseline-driven 'direction'
+
+========== BAND POWER, ictal - preictal (log10; positive = more power in the seizure) ==========
+seizures with MORE power in the seizure: 2-8 Hz: 49 of 55 | 8-20 Hz: 49 of 55 | 20-40 Hz: 43 of 55
+per-patient mean change:
+         2-8 Hz  8-20 Hz  20-40 Hz
+patient                           
+chb01      1.09     0.25      1.12
+chb02      0.95     0.73      0.31
+chb03      1.31     1.20      1.72
+chb04      1.13     0.84      1.24
+chb05      1.19     1.77      1.61
+chb06     -0.04     0.02     -0.02
+chb07      1.22     1.54      1.19
+chb08      0.91     0.07     -0.21
+chb09      1.48     1.62      1.49
+chb10      0.55     1.24      0.87
+
+========== EXPONENT CHANGE vs POWER REDISTRIBUTION (expected by construction; describes, does not explain) ==========
+2-20 Hz (primary) vs (8-20 Hz - 2-8 Hz): pooled rho -0.86 (n=55) | within-patient r -0.82 (df=44, p=4.33e-12) | between-patient rho -0.90 (n=10)
+2-40 Hz (sensitivity) vs (20-40 Hz - 2-8 Hz): pooled rho -0.86 (n=55) | within-patient r -0.90 (df=44, p=7.48e-18) | between-patient rho -0.85 (n=10)
+
+========== TIME OF DAY (validation that does not rely on the spectrum): night 00-06 h vs day 09-18 h ==========
+         night   day  n_night  n_day  night - day
+patient                                          
+chb06     2.26  1.87     2159   1440         0.40
+chb07     2.55  1.95     1801    370         0.59
+exponent steeper at night in 2 of 2 patients | median +0.50 | Wilcoxon p = nan
+expected if the exponent tracks sleep. Only valid if the EDF clock times are real local times.
+
+========== SLEEP PROXY (log10 delta 1-4 Hz minus log10 beta 13-30 Hz; higher = more sleep-like) ==========
+descriptive only: this proxy is itself a spectral contrast, so it cannot validate the exponent
+sleep proxy by state (median):
+label    ictal  interictal  preictal  preictal - seizure-free
+patient                                                      
+chb01     2.46        1.59      1.94                     0.35
+chb02     1.37        1.30      1.27                    -0.03
+chb03     1.58        1.95      1.68                    -0.27
+chb04     1.40        1.66      1.40                    -0.26
+chb05     1.30        1.61      2.05                     0.44
+chb06     1.65        1.93      1.73                    -0.21
+chb07     1.48        1.80      1.68                    -0.12
+chb08     2.36        2.36      1.35                    -1.01
+chb09     1.42        0.77      1.17                     0.40
+chb10     1.77        2.38      2.45                     0.06
+a large preictal - seizure-free difference means the baselines differ in sleep state
+
+========== REGIONAL ANALYSIS (2-20 Hz fit per scalp region) ==========
+        region  seizures  ictal_pre_mean  ci_low  ci_high   icc  p_patient_effect  preictal_minus_free_median preictal_steeper_patients  p_preictal_vs_free  p_preictal_vs_free_fdr
+       frontal        55          -0.138  -0.487    0.212 0.407             0.001                      -0.006                   5 of 10               0.922                     1.0
+       central        55           0.098  -0.320    0.517 0.588             0.000                      -0.116                   4 of 10               0.492                     1.0
+ left temporal        55          -0.110  -0.622    0.401 0.669             0.000                      -0.021                   5 of 10               1.000                     1.0
+right temporal        55           0.047  -0.350    0.445 0.468             0.000                      -0.096                   4 of 10               0.846                     1.0
+     occipital        55           0.005  -0.504    0.514 0.627             0.000                      -0.308                   4 of 10               0.492                     1.0
+ictal - preictal: per-seizure mixed model per region | preictal - seizure-free: per-patient medians, Wilcoxon across patients, FDR across regions (the comparison region-wise studies report)
+
+========== DETECTION CHECK: per-patient classifier, random 10-fold vs leave-one-seizure-out (balanced accuracy) ==========
+linear SVM | exponent          : random 10-fold 0.728 | leave-one-seizure-out 0.660 | random higher in 8 of 10 patients | Wilcoxon p = 0.020
+3-NN       | exponent          : random 10-fold 0.786 | leave-one-seizure-out 0.724 | random higher in 9 of 10 patients | Wilcoxon p = 0.014
+linear SVM | offset            : random 10-fold 0.821 | leave-one-seizure-out 0.817 | random higher in 6 of 10 patients | Wilcoxon p = 0.570
+3-NN       | offset            : random 10-fold 0.828 | leave-one-seizure-out 0.809 | random higher in 6 of 10 patients | Wilcoxon p = 0.098
+linear SVM | exponent + offset : random 10-fold 0.879 | leave-one-seizure-out 0.855 | random higher in 6 of 10 patients | Wilcoxon p = 0.426
+3-NN       | exponent + offset : random 10-fold 0.888 | leave-one-seizure-out 0.865 | random higher in 7 of 10 patients | Wilcoxon p = 0.016
+per patient (exponent + offset):
+patient classifier  seizures  windows  random_10fold  leave_one_seizure_out
+  chb01 linear SVM         7       88          0.977                  0.920
+  chb01       3-NN         7       88          0.977                  0.932
+  chb02 linear SVM         3       34          0.971                  0.765
+  chb02       3-NN         3       34          0.971                  0.882
+  chb03 linear SVM         7       84          0.940                  0.917
+  chb03       3-NN         7       84          0.881                  0.881
+  chb04 linear SVM         4       76          0.882                  0.921
+  chb04       3-NN         4       76          0.842                  0.829
+  chb05 linear SVM         5      110          0.982                  0.973
+  chb05       3-NN         5      110          0.973                  0.964
+  chb06 linear SVM        10       34          0.324                  0.382
+  chb06       3-NN        10       34          0.471                  0.471
+  chb07 linear SVM         3       66          0.894                  0.894
+  chb07       3-NN         3       66          0.955                  0.909
+  chb08 linear SVM         5      184          0.891                  0.891
+  chb08       3-NN         5      184          0.929                  0.929
+  chb09 linear SVM         4       56          0.982                  0.946
+  chb09       3-NN         4       56          0.929                  0.911
+  chb10 linear SVM         7       94          0.947                  0.936
+  chb10       3-NN         7       94          0.957                  0.947
+random folds put windows of the same seizure in training and test, so they overestimate accuracy on new seizures; leave-one-seizure-out is the honest estimate. Our windows do not overlap, so the gap here is a lower bound on the gap with 90%-overlapping windows.
+
+========== NULL CONTRAST, 2-20 Hz (primary) ==========
+seizure level: null SD 0.30, 95% interval [-0.63, 0.56] (n null = 10000, could not be placed: 0)
+   real seizures outside the null interval: 26 of 55 (about 2.8 expected by chance)
+   real SD of ictal - preictal: 0.79
+patient level (mean over the patient's seizures; null from the patient's own seizure-free files):
+   chb01: observed mean +0.40 | null SD 0.11 | two-sided p = 0.002
+   chb02: observed mean +0.14 | null SD 0.18 | two-sided p = 0.421
+   chb03: observed mean -0.23 | null SD 0.08 | two-sided p = 0.010
+   chb04: observed mean +0.28 | null SD 0.18 | two-sided p = 0.103
+   chb05: observed mean -1.07 | null SD 0.11 | two-sided p = 0.000
+   chb06: observed mean -0.06 | null SD 0.08 | two-sided p = 0.560
+   chb07: observed mean -0.29 | null SD 0.19 | two-sided p = 0.119
+   chb08: observed mean +1.07 | null SD 0.07 | two-sided p = 0.000
+   chb09: observed mean +0.18 | null SD 0.21 | two-sided p = 0.339
+   chb10: observed mean -1.09 | null SD 0.12 | two-sided p = 0.000
+   patients with p < 0.05: 5 of 10 | after FDR correction (q < 0.05): 5 of 10
+
+========== NULL CONTRAST, 2-40 Hz (sensitivity) ==========
+seizure level: null SD 0.33, 95% interval [-0.67, 0.69] (n null = 10000, could not be placed: 0)
+   real seizures outside the null interval: 19 of 55 (about 2.8 expected by chance)
+   real SD of ictal - preictal: 0.76
+patient level (mean over the patient's seizures; null from the patient's own seizure-free files):
+   chb01: observed mean -0.86 | null SD 0.13 | two-sided p = 0.000
+   chb02: observed mean +0.31 | null SD 0.23 | two-sided p = 0.180
+   chb03: observed mean -0.46 | null SD 0.10 | two-sided p = 0.001
+   chb04: observed mean -0.18 | null SD 0.23 | two-sided p = 0.422
+   chb05: observed mean -0.26 | null SD 0.09 | two-sided p = 0.014
+   chb06: observed mean +0.00 | null SD 0.08 | two-sided p = 0.999
+   chb07: observed mean +0.15 | null SD 0.19 | two-sided p = 0.399
+   chb08: observed mean +0.71 | null SD 0.08 | two-sided p = 0.000
+   chb09: observed mean +0.20 | null SD 0.15 | two-sided p = 0.199
+   chb10: observed mean -0.21 | null SD 0.15 | two-sided p = 0.238
+   patients with p < 0.05: 4 of 10 | after FDR correction (q < 0.05): 4 of 10
+
+Saved results/patient_level.csv, results/seizure_level.csv, results/sensitivity.csv, results/band_power_changes.csv, results/regional.csv, results/detection_check.csv

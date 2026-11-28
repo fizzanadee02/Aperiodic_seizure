@@ -1,13 +1,20 @@
+
 import glob
 import os
 import sys
 import time
 import urllib.request
+import urllib.parse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from common import DATA, PATIENTS, N_SEIZURE_FREE_FILES, list_recordings, summary_path, expected_size, file_complete
+from common import DATA, PATIENTS, LIU_PATIENTS, selected_files, summary_path, expected_size, file_complete
 
-BASE = "https://physionet.org/files/chbmit/1.0.0"
+# PhysioNet itself, or its open-data mirror on AWS S3 (same files): set CHBMIT_BASE to switch
+BASE = os.environ.get("CHBMIT_BASE", "https://physionet.org/files/chbmit/1.0.0")
+LIU = "--liu" in sys.argv
+# optional subset, e.g. CHBMIT_PATIENTS=chb01,chb02 (to run several downloads in parallel)
+PATIENTS = os.environ["CHBMIT_PATIENTS"].split(",") if os.environ.get("CHBMIT_PATIENTS") else (
+    LIU_PATIENTS if LIU else PATIENTS)
 TRIES = 3
 
 
@@ -54,11 +61,10 @@ def download():
                                   lambda p: os.path.exists(p) and os.path.getsize(p) > 0):
             failed.append(summ)
             continue
-        rec = list_recordings(summ)
-        chosen = rec[rec.n_seizures > 0].file.tolist() + rec[rec.n_seizures == 0].file.tolist()[:N_SEIZURE_FREE_FILES]
-        print(pid, "-> seizure files:", int((rec.n_seizures > 0).sum()), "| total:", len(chosen), flush=True)
+        chosen = selected_files(pid, LIU)
+        print(pid, "-> recordings:", len(chosen), flush=True)
         for name in chosen:
-            if not fetch_with_retries(f"{BASE}/{pid}/{name}", f"{DATA}/{pid}/{name}", file_complete):
+            if not fetch_with_retries(f"{BASE}/{pid}/{urllib.parse.quote(name)}", f"{DATA}/{pid}/{name}", file_complete):
                 failed.append(name)
     print("\nFAILED:", failed if failed else "none")
 

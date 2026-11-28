@@ -1,0 +1,5 @@
+
+========== SENSITIVITY ANALYSIS: 7 forks, 128 analyses (REAL DATA, CHB-MIT) ==========
+results/chbmit_features.csv: 31615 windows, 10 patients | windows at the 4-peak cap: 47% (2-20 Hz), 59% (2-40 Hz)
+results/chbmit_features_peaks8.csv: 31615 windows, 10 patients | windows at the 8-peak cap: 2% (2-20 Hz), 34% (2-40 Hz)
+results/chbmit_features_multitaper.csv: 31615 windows, 10 patients | windows at the 4-peak cap: 49% (2-20 Hz), 56% (2-40 Hz)

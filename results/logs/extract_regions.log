@@ -1,0 +1,23 @@
+spectrum: welch | max peaks: default | regions: ['frontal', 'central', 'left temporal', 'right temporal', 'occipital']
+80 files to process
+saved results/chbmit_regions.csv
+
+Skipped files: none
+failed fits: 0 of 64420
+                           count  median
+region         label                    
+central        ictal         413    2.20
+               interictal   4037    2.02
+               preictal     8434    2.16
+frontal        ictal         413    2.21
+               interictal   4037    2.27
+               preictal     8434    2.37
+left temporal  ictal         413    1.79
+               interictal   4037    1.67
+               preictal     8434    1.80
+occipital      ictal         413    1.88
+               interictal   4037    1.85
+               preictal     8434    1.96
+right temporal ictal         413    1.88
+               interictal   4037    1.75
+               preictal     8434    1.73

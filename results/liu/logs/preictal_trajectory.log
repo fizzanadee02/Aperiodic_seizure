@@ -1,0 +1,130 @@
+patients with a seizure-free baseline: ['chb01', 'chb02', 'chb03', 'chb04', 'chb05', 'chb06', 'chb07', 'chb08', 'chb09', 'chb10', 'chb11', 'chb13', 'chb14', 'chb15', 'chb16', 'chb17', 'chb18', 'chb19', 'chb20', 'chb21', 'chb22', 'chb23']
+83 lead seizures with >= 80% of the preceding hour recorded; 115 skipped
+  skipped chb01:chb01_04.edf@1467s - earlier seizure within the preceding 70 min
+  skipped chb01:chb01_16.edf@1015s - earlier seizure within the preceding 70 min
+  skipped chb03:chb03_01.edf@362s - only 6 of 60 min recorded
+  skipped chb03:chb03_02.edf@731s - earlier seizure within the preceding 70 min
+  skipped chb03:chb03_03.edf@432s - earlier seizure within the preceding 70 min
+  skipped chb03:chb03_34.edf@1982s - only 33 of 60 min recorded
+  skipped chb03:chb03_35.edf@2592s - earlier seizure within the preceding 70 min
+  skipped chb03:chb03_36.edf@1725s - only 29 of 60 min recorded
+  skipped chb04:chb04_28.edf@1679s - only 42 of 60 min recorded
+  skipped chb04:chb04_28.edf@3782s - earlier seizure within the preceding 70 min
+  skipped chb05:chb05_17.edf@2451s - earlier seizure within the preceding 70 min
+  skipped chb06:chb06_01.edf@1724s - only 29 of 60 min recorded
+  skipped chb08:chb08_02.edf@2670s - only 44 of 60 min recorded
+  skipped chb10:chb10_27.edf@2382s - only 40 of 60 min recorded
+  skipped chb10:chb10_89.edf@1383s - only 23 of 60 min recorded
+  skipped chb11:chb11_82.edf@298s - only 5 of 60 min recorded
+  skipped chb11:chb11_92.edf@2695s - only 45 of 60 min recorded
+  skipped chb11:chb11_99.edf@1454s - only 24 of 60 min recorded
+  skipped chb12:chb12_06.edf@1665s - only 28 of 60 min recorded
+  skipped chb12:chb12_06.edf@3415s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_08.edf@1426s - only 24 of 60 min recorded
+  skipped chb12:chb12_08.edf@1591s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_08.edf@1957s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_08.edf@2798s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_09.edf@3082s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_09.edf@3503s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_10.edf@593s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_10.edf@811s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_11.edf@1085s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_23.edf@425s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_23.edf@630s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_27.edf@916s - only 15 of 60 min recorded
+  skipped chb12:chb12_27.edf@1097s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_27.edf@1728s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_27.edf@1921s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_27.edf@2388s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_27.edf@2621s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_28.edf@181s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_29.edf@107s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_29.edf@554s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_29.edf@1163s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_29.edf@1401s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_29.edf@1884s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_29.edf@3557s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_33.edf@2427s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_38.edf@2798s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_38.edf@2966s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_38.edf@3146s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_38.edf@3364s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_42.edf@945s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_42.edf@1170s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_42.edf@1676s - earlier seizure within the preceding 70 min
+  skipped chb12:chb12_42.edf@2213s - earlier seizure within the preceding 70 min
+  skipped chb13:chb13_21.edf@934s - only 16 of 60 min recorded
+  skipped chb13:chb13_40.edf@530s - earlier seizure within the preceding 70 min
+  skipped chb13:chb13_55.edf@458s - only 8 of 60 min recorded
+  skipped chb13:chb13_55.edf@2436s - earlier seizure within the preceding 70 min
+  skipped chb13:chb13_58.edf@2474s - only 41 of 60 min recorded
+  skipped chb13:chb13_60.edf@638s - earlier seizure within the preceding 70 min
+  skipped chb13:chb13_62.edf@851s - only 14 of 60 min recorded
+  skipped chb13:chb13_62.edf@1626s - earlier seizure within the preceding 70 min
+  skipped chb13:chb13_62.edf@2664s - earlier seizure within the preceding 70 min
+  skipped chb14:chb14_04.edf@1372s - earlier seizure within the preceding 70 min
+  skipped chb14:chb14_04.edf@2817s - earlier seizure within the preceding 70 min
+  skipped chb14:chb14_06.edf@1911s - only 32 of 60 min recorded
+  skipped chb14:chb14_11.edf@1838s - only 30 of 60 min recorded
+  skipped chb14:chb14_18.edf@1039s - earlier seizure within the preceding 70 min
+  skipped chb15:chb15_22.edf@760s - only 13 of 60 min recorded
+  skipped chb15:chb15_28.edf@876s - only 14 of 60 min recorded
+  skipped chb15:chb15_40.edf@834s - only 14 of 60 min recorded
+  skipped chb15:chb15_40.edf@2378s - earlier seizure within the preceding 70 min
+  skipped chb15:chb15_40.edf@3362s - earlier seizure within the preceding 70 min
+  skipped chb15:chb15_49.edf@1108s - only 18 of 60 min recorded
+  skipped chb15:chb15_54.edf@263s - only 4 of 60 min recorded
+  skipped chb15:chb15_54.edf@843s - earlier seizure within the preceding 70 min
+  skipped chb15:chb15_54.edf@1524s - earlier seizure within the preceding 70 min
+  skipped chb15:chb15_54.edf@2179s - earlier seizure within the preceding 70 min
+  skipped chb15:chb15_54.edf@3428s - earlier seizure within the preceding 70 min
+  skipped chb16:chb16_11.edf@1120s - earlier seizure within the preceding 70 min
+  skipped chb16:chb16_17.edf@227s - earlier seizure within the preceding 70 min
+  skipped chb16:chb16_17.edf@1694s - earlier seizure within the preceding 70 min
+  skipped chb16:chb16_17.edf@2162s - earlier seizure within the preceding 70 min
+  skipped chb16:chb16_17.edf@3290s - earlier seizure within the preceding 70 min
+  skipped chb16:chb16_18.edf@627s - earlier seizure within the preceding 70 min
+  skipped chb16:chb16_18.edf@1909s - earlier seizure within the preceding 70 min
+  skipped chb17:chb17a_03.edf@2282s - only 38 of 60 min recorded
+  skipped chb18:chb18_30.edf@541s - earlier seizure within the preceding 70 min
+  skipped chb18:chb18_31.edf@2087s - only 35 of 60 min recorded
+  skipped chb18:chb18_32.edf@1908s - only 32 of 60 min recorded
+  skipped chb18:chb18_35.edf@2196s - only 36 of 60 min recorded
+  skipped chb18:chb18_36.edf@463s - only 8 of 60 min recorded
+  skipped chb19:chb19_28.edf@299s - only 5 of 60 min recorded
+  skipped chb20:chb20_13.edf@2498s - earlier seizure within the preceding 70 min
+  skipped chb20:chb20_14.edf@1971s - earlier seizure within the preceding 70 min
+  skipped chb20:chb20_15.edf@390s - earlier seizure within the preceding 70 min
+  skipped chb20:chb20_15.edf@1689s - earlier seizure within the preceding 70 min
+  skipped chb20:chb20_16.edf@2226s - earlier seizure within the preceding 70 min
+  skipped chb20:chb20_68.edf@1393s - only 23 of 60 min recorded
+  skipped chb21:chb21_21.edf@2003s - only 33 of 60 min recorded
+  skipped chb21:chb21_22.edf@2553s - earlier seizure within the preceding 70 min
+  skipped chb22:chb22_38.edf@1263s - only 21 of 60 min recorded
+  skipped chb23:chb23_09.edf@8505s - earlier seizure within the preceding 70 min
+  skipped chb23:chb23_09.edf@9580s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_01.edf@480s - only 8 of 60 min recorded
+  skipped chb24:chb24_01.edf@2451s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_03.edf@231s - only 4 of 60 min recorded
+  skipped chb24:chb24_03.edf@2883s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_04.edf@1088s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_04.edf@1411s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_04.edf@1745s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_06.edf@1229s - only 20 of 60 min recorded
+  skipped chb24:chb24_07.edf@38s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_09.edf@1745s - only 29 of 60 min recorded
+  skipped chb24:chb24_14.edf@1939s - earlier seizure within the preceding 70 min
+  skipped chb24:chb24_21.edf@2804s - only 47 of 60 min recorded
+
+========== PRE-SEIZURE TREND (REAL DATA) ==========
+rho = Spearman correlation with time to onset (>0 = rises towards onset); delta = last 10 min minus first 10 min, in baseline SDs
+      feature measure  seizures  patients  seizure_mean  control_mean  p_seizure_vs_zero  paired_patients  p_seizure_vs_control
+     exponent     rho        74        21        -0.087         0.001              0.042               21                 0.288
+     exponent   delta        72        21        -0.158         0.019              0.243               20                 0.729
+       offset     rho        74        21        -0.051         0.006              0.320               21                 0.374
+       offset   delta        72        21        -0.088         0.000              0.733               20                 0.985
+exponent_wide     rho        74        21        -0.091         0.023              0.065               21                 0.288
+exponent_wide   delta        72        21        -0.178         0.061              0.452               20                 0.522
+  offset_wide     rho        74        21        -0.050         0.018              0.304               21                 0.157
+  offset_wide   delta        72        21        -0.098         0.053              1.000               20                 0.784
+saved results/liu/preictal_trajectory.csv, preictal_trend.csv, preictal_summary.csv, figures/preictal_trajectory.png

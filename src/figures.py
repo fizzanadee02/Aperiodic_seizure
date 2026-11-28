@@ -19,7 +19,7 @@ def save(fig, name, dpi=200):
     print("saved", f"{FIGURES}/{name}")
 
 
-# ================================================================ model
+#model
 def fig_sweep_heatmaps():
     from simulate import A_VALUES, B_VALUES
     mean = pd.read_csv(f"{RESULTS}/ei_sweep.csv").groupby(["A", "B"]).mean(numeric_only=True).reset_index()
@@ -59,7 +59,7 @@ def fig_example_traces():
     save(fig, "example_traces.png", dpi=150)
 
 
-# ================================================================ data
+#data
 def load_data_results():
     keep = pd.read_csv(f"{RESULTS}/included_patients.csv").patient.tolist()
     sz = pd.read_csv(f"{RESULTS}/seizure_level.csv")
@@ -121,7 +121,7 @@ def fig_exponent_vs_redistribution(sz, bd):
     save(fig, "fig_exponent_vs_redistribution.png")
 
 
-# ================================================================ diagnostics (read EDF files)
+#diagnostics (read EDF files)
 FIT_EXAMPLE = ("chb02", "chb02_01.edf", 600)
 RANGE_CHECK_FILES = [("chb01", "chb01_01.edf"), ("chb02", "chb02_01.edf"), ("chb03", "chb03_01.edf")]
 RANGE_CHECK_STEP_S = 120

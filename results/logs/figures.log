@@ -1,0 +1,13 @@
+saved figures/ei_sweep_heatmaps.png
+saved figures/example_traces.png
+saved figures/fig_exponent_change_by_patient.png
+saved figures/fig_band_power_change.png
+saved figures/fig_exponent_vs_redistribution.png
+saved figures/check_fit.png
+
+FIT RANGE CHECK (mean over windows)
+             n  mean_error  mean_r2  mean_exponent
+setting                                           
+fixed 2-40  90       0.138    0.809          1.249
+fixed 2-20  90       0.100    0.926          1.969
+knee 2-40   90       0.112    0.869          0.798

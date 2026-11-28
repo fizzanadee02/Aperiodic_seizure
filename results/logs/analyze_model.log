@@ -1,0 +1,16 @@
+
+========== 2-20 Hz (primary) ==========
+fits: 108 | failed: 0 | R2 < 0.85: 1 | min R2: 0.85 | exponent < 0: 55
+grid-mean rho(A/B, exponent) = -0.55 (n=36), bootstrap 95% CI [-0.74, -0.25]
+rho(A, exponent) = -0.56
+rho(B, exponent) = 0.19
+partial rho(A/B, exponent | alpha power) = -0.19, bootstrap 95% CI [-0.47, 0.11]
+
+========== 2-40 Hz (sensitivity) ==========
+fits: 108 | failed: 0 | R2 < 0.85: 0 | min R2: 0.88 | exponent < 0: 0
+grid-mean rho(A/B, exponent) = -0.65 (n=36), bootstrap 95% CI [-0.80, -0.42]
+rho(A, exponent) = -0.24
+rho(B, exponent) = 0.58
+partial rho(A/B, exponent | alpha power) = -0.52, bootstrap 95% CI [-0.71, -0.22]
+
+fits with no alpha peak (alpha power counted as 0): 2 of 108 [(2.5, 27.0)]

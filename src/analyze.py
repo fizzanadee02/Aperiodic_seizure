@@ -4,8 +4,8 @@ import warnings
 import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon, spearmanr, pearsonr, chi2, t as t_dist
-from common import (RESULTS, WIN_S, BANDS, QC_BANDS, RANGE_NAME, TILT, MIN_R2, ARTIFACT_PCT, FIT_SETTINGS, tilt,
-                    load_analysis_windows, features_path, log_output)
+from common import (RESULTS, WIN_S, BANDS, RANGE_NAME, TILT, MIN_R2, ARTIFACT_PCT, FIT_SETTINGS, tilt,
+                    load_analysis_windows, features_path, regions_path, log_output)
 
 N_POOL, N_PAT = 10000, 3000      # null contrast: pooled draws, and replicates per patient
 OFFSET_NAME = "offset, 2-20 Hz fit"
@@ -18,7 +18,7 @@ def header(title):
     print(f"\n{'=' * 10} {title} {'=' * 10}")
 
 
-# ---------------------------------------------------------------- 1. overview
+#1. overview
 def overview(path):
     d = pd.read_csv(path)
     header("OVERVIEW")
@@ -35,7 +35,7 @@ def overview(path):
           int(d["exponent_wide"].isna().sum()), "of", len(d))
 
 
-# ---------------------------------------------------------------- 2. fit quality (R2 check 1)
+#2. fit quality (R2 check 1)
 def fit_quality(d):
     header(f"FIT QUALITY BY STATE (R2 check 1; threshold {MIN_R2})")
     cap = FIT_SETTINGS["max_n_peaks"]
@@ -53,19 +53,23 @@ def fit_quality(d):
     print("if ictal fits are much worse than preictal fits, part of an 'exponent change' may be fitting failure")
 
 
-# ---------------------------------------------------------------- helpers: seizure contrasts and statistics
-def seizure_contrast(d, col):
-    """One row per seizure: median of col over its ictal windows minus over its preictal windows."""
-    m = d[d.label.isin(["ictal", "preictal"]) & (d.seizure > 0)]
-    med = m.groupby(KEYS + ["label"])[col].median().unstack()
-    cnt = m.groupby(KEYS + ["label"]).size().unstack()
-    if "ictal" not in med or "preictal" not in med:
-        return pd.DataFrame(columns=KEYS + ["ictal", "preictal", "ictal_minus_pre", "n_ictal", "n_pre"])
-    out = med[["ictal", "preictal"]].dropna()
-    out["ictal_minus_pre"] = out["ictal"] - out["preictal"]
-    out["n_ictal"] = cnt["ictal"].reindex(out.index).astype(int)
-    out["n_pre"] = cnt["preictal"].reindex(out.index).astype(int)
-    return out.reset_index()
+#helpers: seizure contrasts and statistics
+def seizure_changes(d, col, baseline="preictal", agg="median"):
+    """One row per seizure: agg of col over its ictal windows minus agg over its baseline windows, which are
+    either the preictal windows before it (same file) or all of the patient's seizure-free windows."""
+    sz = d[d.seizure > 0]
+    ict = sz[sz.label == "ictal"].groupby(KEYS)[col]
+    out = pd.DataFrame({"ictal": ict.agg(agg), "n_ictal": ict.size()})
+    if baseline == "preictal":
+        pre = sz[sz.label == "preictal"].groupby(KEYS)[col]
+        out = out.join(pd.DataFrame({"preictal": pre.agg(agg), "n_pre": pre.size()}), how="inner")
+    else:                                            # the baseline is the patient's seizure-free median
+        out["preictal"] = out.index.get_level_values("patient").map(
+            d[d.label == "interictal"].groupby("patient")[col].agg(agg))
+        out["n_pre"] = 0
+    out = out.dropna(subset=["ictal", "preictal"])
+    out["ictal_minus_pre"] = out.ictal - out.preictal
+    return out.reset_index()[KEYS + ["ictal", "preictal", "ictal_minus_pre", "n_ictal", "n_pre"]]
 
 
 def mixed_model(s, y="ictal_minus_pre"):
@@ -117,7 +121,7 @@ def rm_corr(df, x, y, group="patient"):
     return r, p, dof
 
 
-# ---------------------------------------------------------------- 3. main contrasts
+#3. main contrasts
 def contrasts(d):
     out_rows, seiz_rows = [], []
     for col, name in MEASURES.items():
@@ -129,7 +133,7 @@ def contrasts(d):
             p = wilcoxon(diff).pvalue if len(diff) >= 5 else float("nan")
             print(f"{state} - seizure-free, per patient: positive in {int((diff > 0).sum())} of {len(diff)} | "
                   f"median {diff.median():+.2f} | Wilcoxon p = {p:.3f}")
-        s = seizure_contrast(d, col)
+        s = seizure_changes(d, col)
         per = s.groupby("patient").ictal_minus_pre.agg(["mean", "median", "size",
                                                         lambda v: int((v > 0).sum())])
         per.columns = ["mean", "median", "seizures", "seizures_up"]
@@ -145,35 +149,35 @@ def contrasts(d):
     return pd.concat(out_rows), sl
 
 
-# ---------------------------------------------------------------- 4. sensitivity analyses
+#4. sensitivity analyses
 def artifact_flags(d):
     """Muscle-artefact flag: 30-45 Hz spectrum flatter than ARTIFACT_PCT % of the patient's seizure-free windows."""
     lim = d[d.label == "interictal"].groupby("patient").hf_slope.quantile(ARTIFACT_PCT / 100)
     return d.hf_slope > d.patient.map(lim)
 
 
-def sensitivity(d, main_sl, tag):
+def sensitivity(d, main_sl):
     header("SENSITIVITY: do the results survive? (R2 checks 2 and 3, muscle artefact)")
     flags = artifact_flags(d)
     print(f"windows flagged as muscle artefact (30-45 Hz spectrum flatter than {ARTIFACT_PCT}% of the patient's "
           "seizure-free windows; about 2.5% of seizure-free windows by construction):")
     print("  " + " | ".join(f"{lab}: {100 * flags[d.label == lab].mean():.1f}%" for lab in ["ictal", "preictal", "interictal"]))
-    variants = {"main": d, "no muscle-flagged windows": d[~flags]}
-    other = "multitaper" if tag == "" else "welch"
-    if os.path.exists(features_path(other)):
-        variants[f"{other} spectra"] = load_analysis_windows(features_path(other), verbose=False)[0]
-    else:
-        print(f"  ({other} features not found: run extract_features.py{' --multitaper' if other == 'multitaper' else ''} "
-              "to add that row)")
+    variants = {"main": (d, "preictal"), "no muscle-flagged windows": (d[~flags], "preictal")}
+    for (m, mp), label in {("multitaper", None): "multitaper spectra", ("welch", 8): "up to 8 peaks per fit"}.items():
+        if os.path.exists(features_path(m, mp)):
+            variants[label] = (load_analysis_windows(features_path(m, mp), verbose=False)[0], "preictal")
+        else:
+            print(f"  ({label}: not found; run extract_features.py {'--multitaper' if mp is None else '--max-peaks 8'})")
     rows = []
     for col, name in MEASURES.items():
         main_dir = np.sign(main_sl[main_sl["range"] == name].groupby("patient").ictal_minus_pre.mean())
         runs = dict(variants)
         q = d.copy()
         q.loc[q[R2_OF[col]] < MIN_R2, col] = np.nan
-        runs[f"R2 >= {MIN_R2} only"] = q
-        for vname, dv in runs.items():
-            s = seizure_contrast(dv, col)
+        runs[f"R2 >= {MIN_R2} only"] = (q, "preictal")
+        runs["vs seizure-free baseline (not preictal)"] = (d, "seizure-free")
+        for vname, (dv, baseline) in runs.items():
+            s = seizure_changes(dv, col, baseline)
             r = mixed_model(s)
             pm = s.groupby("patient").ictal_minus_pre.mean()
             common_p = pm.index.intersection(main_dir.index)
@@ -187,12 +191,22 @@ def sensitivity(d, main_sl, tag):
     print(t.round(3).to_string(index=False))
     print("read: the claim holds if, in every row, the patient effect stays clear (high ICC, small p) and most "
           "patients keep the direction they have in the main analysis")
+    # which baseline drives each patient's direction?
+    db = d.assign(db=d["delta 1-4 Hz"] - d["beta 13-30 Hz"]).groupby(["patient", "label"]).db.median().unstack()
+    per = pd.DataFrame({
+        "vs preictal": seizure_changes(d, "exponent").groupby("patient").ictal_minus_pre.mean(),
+        "vs seizure-free": seizure_changes(d, "exponent", "seizure-free").groupby("patient").ictal_minus_pre.mean(),
+        "preictal - seizure-free, delta/beta": db["preictal"] - db["interictal"]})
+    print("\nexponent change (2-20 Hz) per patient by baseline, and how the two baselines differ in state:")
+    print(per.round(2).to_string())
+    print("a patient whose direction changes with the baseline, and whose baselines differ in state, has a "
+          "baseline-driven 'direction'")
     return t
 
 
-# ---------------------------------------------------------------- 5. band power and redistribution
+#5. band power and redistribution
 def band_changes(d, sl):
-    bc = {b: seizure_contrast(d, b).set_index(KEYS)["ictal_minus_pre"] for b in BANDS}
+    bc = {b: seizure_changes(d, b).set_index(KEYS)["ictal_minus_pre"] for b in BANDS}
     out = pd.DataFrame(bc).dropna()
     header("BAND POWER, ictal - preictal (log10; positive = more power in the seizure)")
     print("seizures with MORE power in the seizure:",
@@ -214,21 +228,133 @@ def band_changes(d, sl):
     return out
 
 
-# ---------------------------------------------------------------- 6. sleep proxy
+#6. sleep proxy
+NIGHT, DAY = (0, 6), (9, 18)     # clock hours
+
+
 def sleep_check(d):
+    header("TIME OF DAY (validation that does not rely on the spectrum): night 00-06 h vs day 09-18 h")
+    hour = (pd.to_datetime(d.file_start, utc=True) + pd.to_timedelta(d.t0, unit="s")).dt.hour
+    sf = d.assign(hour=hour)[d.label == "interictal"]
+    rows = []
+    for pid, g in sf.groupby("patient"):
+        night = g[(g.hour >= NIGHT[0]) & (g.hour < NIGHT[1])].exponent
+        day = g[(g.hour >= DAY[0]) & (g.hour < DAY[1])].exponent
+        if len(night) >= 30 and len(day) >= 30:
+            rows.append(dict(patient=pid, night=night.median(), day=day.median(), n_night=len(night), n_day=len(day)))
+    if rows:
+        t = pd.DataFrame(rows).set_index("patient")
+        t["night - day"] = t["night"] - t["day"]
+        print(t.round(2).to_string())
+        diff = t["night - day"]
+        p = wilcoxon(diff).pvalue if len(diff) >= 5 else float("nan")
+        print(f"exponent steeper at night in {int((diff > 0).sum())} of {len(diff)} patients | median {diff.median():+.2f} "
+              f"| Wilcoxon p = {p:.3f}")
+        print("expected if the exponent tracks sleep. Only valid if the EDF clock times are real local times.")
+    else:
+        print("not enough seizure-free windows both at night and in the day (needs >= 30 each per patient)")
     header("SLEEP PROXY (log10 delta 1-4 Hz minus log10 beta 13-30 Hz; higher = more sleep-like)")
+    print("descriptive only: this proxy is itself a spectral contrast, so it cannot validate the exponent")
     d = d.assign(db=d["delta 1-4 Hz"] - d["beta 13-30 Hz"])
-    sf = d[d.label == "interictal"]
-    rho = sf.groupby("patient").apply(lambda g: spearmanr(g.db, g.exponent)[0] if len(g) > 10 else np.nan).dropna()
-    print(f"validation: in seizure-free windows, does the exponent steepen with the sleep proxy?  "
-          f"rho > 0 in {int((rho > 0).sum())} of {len(rho)} patients, median rho {rho.median():.2f}")
     st = d.groupby(["patient", "label"]).db.median().unstack()
     st["preictal - seizure-free"] = st["preictal"] - st["interictal"]
     print("sleep proxy by state (median):\n" + st.round(2).to_string())
     print("a large preictal - seizure-free difference means the baselines differ in sleep state")
 
 
-# ---------------------------------------------------------------- 7. null contrast
+#7. regional analysis
+def regional(d):
+    if not os.path.exists(regions_path()):
+        print(f"\n(regional analysis skipped: run extract_features.py --regions to create {regions_path()})")
+        return None
+    header("REGIONAL ANALYSIS (2-20 Hz fit per scalp region)")
+    r = pd.read_csv(regions_path())
+    # keep only windows that survived inclusion and the seizure-free rule in the main analysis
+    r = r.merge(d[["patient", "file", "t0"]], on=["patient", "file", "t0"])
+    from statsmodels.stats.multitest import multipletests
+    rows = []
+    for reg, g in r.groupby("region", sort=False):
+        s = seizure_changes(g, "exponent")
+        m = mixed_model(s)
+        med = g.groupby(["patient", "label"]).exponent.median().unstack()
+        pre_free = (med["preictal"] - med["interictal"]).dropna()
+        rows.append(dict(region=reg, seizures=m["seizures"], ictal_pre_mean=m.get("mean"), ci_low=m.get("ci_low"),
+                         ci_high=m.get("ci_high"), icc=m.get("icc"), p_patient_effect=m.get("p_patient_effect"),
+                         preictal_minus_free_median=pre_free.median(),
+                         preictal_steeper_patients=f"{int((pre_free > 0).sum())} of {len(pre_free)}",
+                         p_preictal_vs_free=wilcoxon(pre_free).pvalue if len(pre_free) >= 5 else np.nan))
+    t = pd.DataFrame(rows)
+    t["p_preictal_vs_free_fdr"] = multipletests(t.p_preictal_vs_free.fillna(1), method="fdr_bh")[1]
+    print(t.round(3).to_string(index=False))
+    print("ictal - preictal: per-seizure mixed model per region | preictal - seizure-free: per-patient medians, "
+          "Wilcoxon across patients, FDR across regions (the comparison region-wise studies report)")
+    return t
+
+
+#8. detection check (cross-validation leakage)
+DETECTION_FEATURES = {"exponent": ["exponent", "exponent_wide"], "offset": ["offset", "offset_wide"],
+                      "exponent + offset": ["exponent", "exponent_wide", "offset", "offset_wide"]}
+
+
+def detection_table(d):
+    """Per-patient ictal vs preictal classifiers (linear SVM and 3-NN, as in Liu et al. 2023), preictal windows taken
+    just before each onset in equal number. Compares random 10-fold cross-validation, where windows of the same
+    seizure fall in both training and test sets, with leave-one-seizure-out, where each test seizure is unseen."""
+    from sklearn.model_selection import StratifiedKFold, LeaveOneGroupOut, cross_val_predict
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.svm import SVC
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.metrics import balanced_accuracy_score
+    classifiers = {"linear SVM": lambda: SVC(kernel="linear"), "3-NN": lambda: KNeighborsClassifier(3)}
+    rows = []
+    for pid, g in d[d.seizure > 0].groupby("patient"):
+        parts = []
+        for (f, k), s in g.groupby(["file", "seizure"]):
+            ict = s[s.label == "ictal"]
+            pre = s[s.label == "preictal"].nlargest(len(ict), "t0")      # just before onset, same number
+            if len(ict) and len(pre):
+                parts.append(pd.concat([ict, pre]).assign(group=f"{f}#{k}"))
+        if len(parts) < 2:
+            continue
+        w = pd.concat(parts)
+        for fname, cols in DETECTION_FEATURES.items():
+            ok = ~w[cols].isna().any(axis=1)
+            X, y, grp = w.loc[ok, cols].values, (w.loc[ok, "label"] == "ictal").astype(int).values, w.loc[ok, "group"].values
+            if np.bincount(y, minlength=2).min() < 2:
+                continue
+            k = min(10, np.bincount(y).min())
+            for cname, make in classifiers.items():
+                clf = make_pipeline(StandardScaler(), make())
+                rnd = cross_val_predict(clf, X, y, cv=StratifiedKFold(k, shuffle=True, random_state=0))
+                loso = cross_val_predict(clf, X, y, cv=LeaveOneGroupOut(), groups=grp)
+                rows.append(dict(patient=pid, classifier=cname, features=fname, seizures=len(parts), windows=len(y),
+                                 random_10fold=balanced_accuracy_score(y, rnd),
+                                 leave_one_seizure_out=balanced_accuracy_score(y, loso)))
+    return pd.DataFrame(rows)
+
+
+def detection_check(d):
+    header("DETECTION CHECK: per-patient classifier, random 10-fold vs leave-one-seizure-out (balanced accuracy)")
+    t = detection_table(d)
+    if t.empty:
+        print("not enough seizures per patient")
+        return t
+    for (cname, fname), g in t.groupby(["classifier", "features"], sort=False):
+        diff = g.random_10fold - g.leave_one_seizure_out
+        p = wilcoxon(diff).pvalue if len(diff) >= 5 and not np.allclose(diff, 0) else float("nan")
+        print(f"{cname:10s} | {fname:18s}: random 10-fold {g.random_10fold.mean():.3f} | leave-one-seizure-out "
+              f"{g.leave_one_seizure_out.mean():.3f} | random higher in {int((diff > 0).sum())} of {len(g)} patients "
+              f"| Wilcoxon p = {p:.3f}")
+    print("per patient (exponent + offset):")
+    print(t[t.features == "exponent + offset"].drop(columns="features").round(3).to_string(index=False))
+    print("random folds put windows of the same seizure in training and test, so they overestimate accuracy on "
+          "new seizures; leave-one-seizure-out is the honest estimate. Our windows do not overlap, so the gap here "
+          "is a lower bound on the gap with 90%-overlapping windows.")
+    return t
+
+
+#9. null contrast
 def null_contrast(d, sl):
     rng = np.random.default_rng(0)
     pool = {}
@@ -294,24 +420,21 @@ def null_contrast(d, sl):
 
 
 if __name__ == "__main__":
-    method = "multitaper" if "--multitaper" in sys.argv else "welch"
-    tag = "" if method == "welch" else f"_{method}"
-    log_output("analyze" + tag)
-    print("features:", features_path(method))
-    overview(features_path(method))
-    d, keep = load_analysis_windows(features_path(method))
-    if tag == "":
-        pd.Series(keep, name="patient").to_csv(f"{RESULTS}/included_patients.csv", index=False)
+    log_output("analyze")
+    print("features:", features_path())
+    overview(features_path())
+    d, keep = load_analysis_windows()
+    pd.Series(keep, name="patient").to_csv(f"{RESULTS}/included_patients.csv", index=False)
     fit_quality(d)
     pl, sl = contrasts(d)
-    sens = sensitivity(d, sl, tag)
-    bd = band_changes(d, sl)
+    outputs = {"patient_level": pl, "seizure_level": sl, "sensitivity": sensitivity(d, sl),
+               "band_power_changes": band_changes(d, sl)}
     sleep_check(d)
-    pl.to_csv(f"{RESULTS}/patient_level{tag}.csv", index=False)
-    sl.to_csv(f"{RESULTS}/seizure_level{tag}.csv", index=False)
-    bd.to_csv(f"{RESULTS}/band_power_changes{tag}.csv")
-    sens.to_csv(f"{RESULTS}/sensitivity{tag}.csv", index=False)
+    outputs["regional"] = regional(d)
+    outputs["detection_check"] = detection_check(d)
+    for name, t in outputs.items():
+        if t is not None:
+            t.to_csv(f"{RESULTS}/{name}.csv", index=name == "band_power_changes")
     if "--no-null" not in sys.argv:
         null_contrast(d, sl)
-    print(f"\nSaved results/patient_level{tag}.csv, seizure_level{tag}.csv, band_power_changes{tag}.csv, "
-          f"sensitivity{tag}.csv")
+    print("\nSaved", ", ".join(f"results/{n}.csv" for n, t in outputs.items() if t is not None))

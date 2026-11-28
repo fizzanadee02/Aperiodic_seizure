@@ -1,0 +1,116 @@
+features: results/liu/chbmit_features.csv
+INCLUSION
+  chb01: 7 of 7 seizure files usable -> included
+  chb02: 3 of 3 seizure files usable -> included
+  chb03: 7 of 7 seizure files usable -> included
+  chb04: 3 of 3 seizure files usable -> included
+  chb05: 5 of 5 seizure files usable -> included
+  chb06: 7 of 7 seizure files usable -> included
+  chb07: 3 of 3 seizure files usable -> included
+  chb08: 5 of 5 seizure files usable -> included
+  chb09: 3 of 3 seizure files usable -> included
+  chb10: 7 of 7 seizure files usable -> included
+  chb11: 3 of 3 seizure files usable -> included
+  chb12: 10 of 13 seizure files usable -> EXCLUDED, missing/incomplete/unprocessed ['chb12_27.edf', 'chb12_28.edf', 'chb12_29.edf']
+  chb13: 8 of 8 seizure files usable -> included
+  chb14: 7 of 7 seizure files usable -> included
+  chb15: 14 of 14 seizure files usable -> included
+  chb16: 6 of 6 seizure files usable -> included
+  chb17: 3 of 3 seizure files usable -> included
+  chb18: 6 of 6 seizure files usable -> included
+  chb19: 3 of 3 seizure files usable -> included
+  chb20: 6 of 6 seizure files usable -> included
+  chb21: 4 of 4 seizure files usable -> included
+  chb22: 3 of 3 seizure files usable -> included
+  chb23: 3 of 3 seizure files usable -> included
+  chb24: 12 of 12 seizure files usable -> included
+included patients: 23 ['chb01', 'chb02', 'chb03', 'chb04', 'chb05', 'chb06', 'chb07', 'chb08', 'chb09', 'chb10', 'chb11', 'chb13', 'chb14', 'chb15', 'chb16', 'chb17', 'chb18', 'chb19', 'chb20', 'chb21', 'chb22', 'chb23', 'chb24']
+
+TIME CHECK
+  file start times are in order and do not overlap
+
+BASELINE RULE (interictal windows kept / total)
+  chb01: 1301 of 2426
+  chb02: 1432 of 1800
+  chb03: 1220 of 1440
+  chb04: 7868 of 7950
+  chb05: 1703 of 2521
+  chb06: 7740 of 8640
+  chb07: 6967 of 6967
+  chb08: 873 of 1800
+  chb09: 7790 of 8001
+  chb10: 5042 of 5042
+  chb11: 1439 of 1439
+  chb13: 1780 of 2520
+  chb14: 1337 of 1800
+  chb15: 2842 of 5040
+  chb16: 1496 of 2160
+  chb17: 1127 of 1440
+  chb18: 1790 of 1801
+  chb19: 1440 of 1440
+  chb20: 1450 of 1800
+  chb21: 1210 of 1440
+  chb22: 2093 of 2160
+  chb23: 2880 of 3136
+  chb24: 0 of 0
+
+========== DETECTION CHECK: random 10-fold vs leave-one-seizure-out (balanced accuracy) ==========
+classifier          features  patients  random_10fold  leave_one_seizure_out   gap  random_higher_in  wilcoxon_p
+linear SVM          exponent        23          0.753                  0.712 0.041                16       0.006
+      3-NN          exponent        23          0.772                  0.716 0.056                21       0.000
+linear SVM            offset        23          0.810                  0.798 0.013                13       0.185
+      3-NN            offset        23          0.796                  0.779 0.016                11       0.058
+linear SVM exponent + offset        23          0.873                  0.851 0.021                12       0.046
+      3-NN exponent + offset        23          0.871                  0.841 0.030                14       0.011
+
+per patient (exponent + offset):
+patient classifier  seizures  windows  random_10fold  leave_one_seizure_out
+  chb01 linear SVM         7       88          0.977                  0.920
+  chb01       3-NN         7       88          0.977                  0.932
+  chb02 linear SVM         3       34          0.971                  0.765
+  chb02       3-NN         3       34          0.971                  0.882
+  chb03 linear SVM         7       84          0.940                  0.917
+  chb03       3-NN         7       84          0.881                  0.881
+  chb04 linear SVM         4       76          0.882                  0.921
+  chb04       3-NN         4       76          0.842                  0.829
+  chb05 linear SVM         5      110          0.982                  0.973
+  chb05       3-NN         5      110          0.973                  0.964
+  chb06 linear SVM        10       34          0.324                  0.382
+  chb06       3-NN        10       34          0.471                  0.471
+  chb07 linear SVM         3       66          0.894                  0.894
+  chb07       3-NN         3       66          0.955                  0.909
+  chb08 linear SVM         5      184          0.891                  0.891
+  chb08       3-NN         5      184          0.929                  0.929
+  chb09 linear SVM         4       56          0.982                  0.946
+  chb09       3-NN         4       56          0.929                  0.911
+  chb10 linear SVM         7       94          0.947                  0.936
+  chb10       3-NN         7       94          0.957                  0.947
+  chb11 linear SVM         3      164          0.902                  0.768
+  chb11       3-NN         3      164          0.872                  0.695
+  chb13 linear SVM        11       92          0.728                  0.728
+  chb13       3-NN        11       92          0.783                  0.761
+  chb14 linear SVM         8       34          0.853                  0.853
+  chb14       3-NN         8       34          0.824                  0.882
+  chb15 linear SVM        17      340          0.853                  0.856
+  chb15       3-NN        17      340          0.829                  0.776
+  chb16 linear SVM         9       20          0.850                  0.800
+  chb16       3-NN         9       20          0.850                  0.850
+  chb17 linear SVM         3       58          0.793                  0.793
+  chb17       3-NN         3       58          0.828                  0.672
+  chb18 linear SVM         6       62          0.839                  0.823
+  chb18       3-NN         6       62          0.823                  0.742
+  chb19 linear SVM         3       48          0.979                  0.979
+  chb19       3-NN         3       48          0.979                  0.979
+  chb20 linear SVM         8       60          0.917                  0.917
+  chb20       3-NN         8       60          0.917                  0.917
+  chb21 linear SVM         4       40          0.850                  0.850
+  chb21       3-NN         4       40          0.775                  0.800
+  chb22 linear SVM         3       42          0.929                  0.905
+  chb22       3-NN         3       42          0.952                  0.905
+  chb23 linear SVM         7       90          0.922                  0.922
+  chb23       3-NN         7       90          0.856                  0.856
+  chb24 linear SVM        14       96          0.865                  0.844
+  chb24       3-NN        14       96          0.865                  0.854
+
+Random folds put windows of the same seizure in training and test; leave-one-seizure-out is the honest estimate for new seizures. Compare the no-overlap and --step 1 (90% overlap, as in Liu et al.) runs to see how much overlap adds.
+saved results/liu/detection_check.csv
