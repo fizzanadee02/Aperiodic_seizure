@@ -58,7 +58,7 @@ Settings for everything are in `src/common.py`. Raw EEG and large feature CSVs a
 ```bash
 conda env create -f environment.yml && conda activate p1-seizure
 python scripts/download.py && python src/extract_features.py && python src/analyze.py
-python src/multiverse.py && python src/figures.py              # sensitivity analysis, figures
+python src/sensitivity_analysis.py && python src/figures.py             
 python scripts/download.py --liu && python src/extract_features.py --liu
 python src/extract_features.py --liu --step 1 && python src/liu_check.py && python src/preictal_trajectory.py
 python src/simulate.py && python src/analyze_model.py          # Jansen-Rit (SIMULATED)
