@@ -38,11 +38,80 @@ All tables are in `RESULTS.md`, written by `src/report.py` from the files in `re
   power inside the fit range (the offset replicated less well: above zero in 70 of 128 replication analyses).
 - A plausible mechanism can fail its test: the dominant-rhythm hypothesis did not hold, and that is a result too.
 
+## Papers that inspired it
+- Gao, Peterson & Voytek 2017, the exponent as a readout of E-I balance: [doi:10.1016/j.neuroimage.2017.06.078](https://doi.org/10.1016/j.neuroimage.2017.06.078)
+- Donoghue et al. 2020, spectral parameterization (specparam/FOOOF): [doi:10.1038/s41593-020-00744-x](https://doi.org/10.1038/s41593-020-00744-x)
+- Liu et al. 2023, seizure detection from parameterized spectra on CHB-MIT, the starting point: [doi:10.1109/tnsre.2023.3317093](https://doi.org/10.1109/tnsre.2023.3317093)
+- Jansen & Rit 1995, the neural mass model: [doi:10.1007/BF00199471](https://doi.org/10.1007/BF00199471)
+- Steegen et al. 2016 and Simonsohn et al. 2020, multiverse and specification-curve analysis:
+  [doi:10.1177/1745691616658637](https://doi.org/10.1177/1745691616658637), [doi:10.1038/s41562-020-0912-z](https://doi.org/10.1038/s41562-020-0912-z)
+- Bakdash & Marusich 2017, repeated-measures correlation: [doi:10.3389/fpsyg.2017.00456](https://doi.org/10.3389/fpsyg.2017.00456)
+- Recent work it was checked against: seizure waveform shape drives slope changes ([Heidiri 2025](https://doi.org/10.1523/jneurosci.0146-25.2025));
+  broadband power rises without a consistent cortical slope change ([SEEG 2026](https://doi.org/10.1002/adbn.70002));
+  the exponent depends on the fit range ([Boncompte 2025](https://doi.org/10.1109/tnsre.2025.3649641));
+  anti-seizure drugs ([2026](https://doi.org/10.1016/j.clinph.2026.2112398)) and sleep ([2026](https://doi.org/10.1093/sleep/zsag270)) shift it.
+- Data: CHB-MIT Scalp EEG Database (Shoeb 2009) on PhysioNet ([doi:10.13026/C2K01R](https://doi.org/10.13026/C2K01R); Goldberger et al. 2000, [doi:10.1161/01.CIR.101.23.e215](https://doi.org/10.1161/01.CIR.101.23.e215)).
+
+## Limitations
+- **Data:** one pediatric dataset (22 children in total) and few seizure-free recordings (3 per child). There is
+  no seizure type, onset zone or medication record, so the direction of the exponent change cannot be linked to them.
+- **Recording:** scalp EEG averaged over 18 channels can miss focal changes and picks up muscle noise. One child
+  (chb12) was excluded for a montage change, and one (chb21) is chb01 recorded again.
+- **Confounds:** medication was being tapered during monitoring and anti-seizure drugs flatten the exponent; the
+  baseline's sleep state differs between seizures and can flip the direction (4 of 12 replication children).
+- **Method:** the exponent depends on the fit range; there is no knee model; the offset is coupled to the exponent.
+  The dominant-rhythm test did not explain the direction, so the mechanism is still open.
+- **Practical:** about 18 GB of EDF files to download (physionet.org redirects; the AWS mirror is faster), and
+  five feature extractions per cohort for the sensitivity analysis.
+
+## Repository structure
+```
+├── README.md, RESULTS.md         overview; all result tables (written by src/report.py)
+├── environment.yml               conda environment (p1-seizure)
+├── scripts/download.py           downloads CHB-MIT recordings and checks each one
+├── src/
+│   ├── common.py                 every setting and shared helper (patients, cohorts, labels, spectra, fits)
+│   ├── extract_features.py       10 s windows -> spectra -> specparam fits, band power, dominant rhythm
+│   ├── analyze.py                seizure contrast, mixed models, baseline, rhythm, regions, null test
+│   ├── sensitivity_analysis.py   the same contrast over 128 analysis choices
+│   ├── figures.py                all figures
+│   ├── simulate.py, analyze_model.py   Jansen-Rit model sweep and its statistics (SIMULATED)
+│   └── report.py                 writes RESULTS.md from results/
+├── test/test_extraction.py       extraction check on a signal with a known answer
+├── results/                      discovery outputs and logs; results/replication/ for chb11-chb24
+├── figures/                      discovery figures; figures/replication/ for chb11-chb24
+└── data/chb-mit/                 raw EEG (downloaded, not tracked)
+```
+
 ## Run
+Linux/macOS commands; on Windows replace `COHORT=replication ` with `set COHORT=replication` on its own line first.
 ```bash
 conda env create -f environment.yml && conda activate p1-seizure
-python scripts/download.py && python src/extract_features.py      # also --regions, --multitaper, --max-peaks 8, both
-python src/analyze.py && python src/sensitivity_analysis.py && python src/figures.py
-# replication: the same commands with COHORT=replication (on Windows: set COHORT=replication)
-python src/report.py                                              # writes RESULTS.md from results/
+export CHBMIT_BASE=https://physionet-open.s3.amazonaws.com/chbmit/1.0.0   # optional: faster mirror
+export N_JOBS=4                                                         # optional: parallel files
+
+# discovery cohort (chb01-chb10)
+python scripts/download.py
+python src/extract_features.py
+python src/extract_features.py --regions
+python src/extract_features.py --multitaper
+python src/extract_features.py --max-peaks 8
+python src/extract_features.py --multitaper --max-peaks 8
+python src/analyze.py
+python src/sensitivity_analysis.py
+python src/figures.py
+
+# replication cohort (chb11-chb24): the same steps
+COHORT=replication python scripts/download.py
+for v in "" "--regions" "--multitaper" "--max-peaks 8" "--multitaper --max-peaks 8"; do
+  COHORT=replication python src/extract_features.py $v
+done
+COHORT=replication python src/analyze.py
+COHORT=replication python src/sensitivity_analysis.py
+COHORT=replication python src/figures.py data
+
+# model (SIMULATED), test and report
+python src/simulate.py && python src/analyze_model.py
+python test/test_extraction.py
+python src/report.py                                                    # writes RESULTS.md
 ```
