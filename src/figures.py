@@ -124,8 +124,8 @@ def fig_exponent_vs_redistribution(sz, bd):
 def fig_rhythm(r):
     """Each seizure's dominant rhythm against its exponent change, one colour per patient."""
     fig, ax = plt.subplots(figsize=(6, 4.2))
-    for p, q in r.groupby("patient"):
-        ax.scatter(q.rhythm_hz, q.ictal_minus_pre, s=26, label=p)
+    for i, (p, q) in enumerate(r.groupby("patient")):
+        ax.scatter(q.rhythm_hz, q.ictal_minus_pre, s=26, label=p, color=plt.cm.tab20(i % 20))   # 20 distinct colours
     ax.set_xscale("log", base=2)
     ax.set_xticks([2, 4, 8, 16, 32], ["2", "4", "8", "16", "32"])
     ax.axhline(0, color="grey", lw=0.8, ls="--")
