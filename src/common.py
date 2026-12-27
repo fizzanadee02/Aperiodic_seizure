@@ -12,6 +12,8 @@ N_SEIZURE_FREE_FILES = 3          # seizure-free recordings downloaded per patie
 # detection check against Liu et al. (2023): all 24 cases, outputs in their own folder
 LIU_PATIENTS = [f"chb{i:02d}" for i in range(1, 25)]
 LIU_RESULTS = f"{RESULTS}/liu"
+# chb21 is the same child as chb01, recorded 1.5 years later: 24 cases are 23 individuals
+SAME_CHILD = {"chb21": "chb01"}
 
 # EEG preprocessing
 COMMON = ["FP1-F7", "F7-T7", "T7-P7", "P7-O1", "FP1-F3", "F3-C3", "C3-P3",
@@ -45,6 +47,20 @@ MIN_R2 = 0.8                      # fit-quality threshold for the R2 sensitivity
 # A window is flagged when its 30-45 Hz log-log slope is flatter than this percentile of the patient's own
 # seizure-free windows. Judging SHAPE, not power, avoids flagging seizures merely because they raise power.
 ARTIFACT_PCT = 97.5
+
+# The fitted offset is log10 power at 1 Hz, BELOW the fit ranges, so it moves whenever the slope rotates
+# (offset and exponent changes are correlated). Aperiodic power evaluated INSIDE the fit range does not have
+# this problem: log10 P_aperiodic(f) = offset - exponent * log10(f).
+AP_FREQ = 10                      # Hz
+
+
+def add_ap_power(d):
+    """Adds ap10 (2-20 Hz fit) and ap10_wide (2-40 Hz fit): fitted aperiodic log10 power at AP_FREQ."""
+    d = d.copy()
+    for sfx in ["", "_wide"]:
+        if f"offset{sfx}" in d and f"exponent{sfx}" in d:
+            d[f"ap{AP_FREQ}{sfx}"] = d[f"offset{sfx}"] - d[f"exponent{sfx}"] * np.log10(AP_FREQ)
+    return d
 
 
 def variant_tag(method="welch", max_peaks=None):
@@ -318,7 +334,7 @@ def seizure_free_mask(d):
 
 def load_analysis_windows(path=None, verbose=True):
     """Features of included patients, with interictal windows closer than GAP_S to a seizure removed."""
-    d = pd.read_csv(path or features_path())
+    d = add_ap_power(pd.read_csv(path or features_path()))
     need = {"file_start", "overlap", "exponent", "exponent_wide", "patient", "file", "label", "t0", "seizure",
             "hf_slope", *BANDS, *QC_BANDS}
     if need - set(d.columns):

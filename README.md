@@ -1,67 +1,75 @@
-# Aperiodic EEG around seizures (CHB-MIT)
+# Seizures raise broadband aperiodic EEG power in every patient; the exponent shifts in a patient-specific direction
 
-All results are **REAL DATA** (CHB-MIT scalp EEG) unless marked **SIMULATED**.
+All results are **REAL DATA** (CHB-MIT pediatric scalp EEG) unless marked **SIMULATED**. Every number below is
+generated from the committed outputs by `src/report.py`; see `RESULTS.md` for the full tables.
 
-## The question
-The aperiodic exponent of the EEG spectrum is often read as a marker of excitation-inhibition (E-I) balance, and
-seizures are a state of disturbed E-I balance. So: does the exponent change in a consistent way during seizures,
-and can it really detect seizures as well as reported (99.95% in Liu et al. 2023, IEEE TNSRE)?
+## Question
+The aperiodic (1/f) part of the EEG spectrum is described by a slope (exponent) and a level, and is widely read as
+a marker of excitation-inhibition balance. What do seizures actually do to it, what decides the direction of the
+exponent change, and how well do aperiodic features detect seizures when tested on seizures the model has not seen?
 
-## What the project is about
-It started from a Jansen-Rit neural mass model (**SIMULATED**): a higher E/I ratio flattened the model exponent,
-but at 2-20 Hz it followed alpha power more than E/I. That pushed the question to real EEG, in two parts:
-1. **Main analysis:** how the exponent and offset change around seizures (10 patients, 55 seizures).
-2. **Supporting check:** whether Liu et al.'s detection accuracy holds under leave-one-seizure-out
-   cross-validation (23 patients).
+## Findings
+1. **Seizures raise broadband aperiodic power consistently.** Fitted aperiodic power at 10 Hz rises by
+   +1.02 log10 (about 10-fold; 95% CI +0.67 to +1.37) in 50 of 55 seizures and in **10 of 10 patients**.
+   It is measured inside the fit range, because the usual "offset" (power at 1 Hz) is pulled up and down by the
+   slope (offset and exponent changes correlate, rho = +0.65); the offset tells the same story less cleanly
+   (+0.89, 8 of 10 patients).
+2. **The exponent change is real but patient-specific.** Patients differ strongly (ICC 0.59, p = 2e-7) and are
+   consistent across their own seizures (chb05 down in 5/5, chb10 down in 7/7, chb08 up in 5/5); 5 of 10 patients
+   change beyond what fake seizures in their own seizure-free EEG produce (FDR-corrected). Because the directions
+   differ, there is no shared group shift (-0.07, 95% CI -0.48 to +0.34).
+3. **The direction follows where the seizure puts its power.** Within patients, the exponent change tracks the
+   shift of power between 2-8 and 8-20 Hz (r = -0.82): slow ictal rhythms steepen the spectrum, fast ones
+   flatten it. For some patients the baseline also matters: chb08's preictal period is far less sleep-like than
+   its seizure-free EEG, and its exponent rise shrinks from +1.07 to +0.12 against the seizure-free baseline.
+4. **Aperiodic features detect a patient's unseen seizures, but random cross-validation overstates them.**
+   Per-patient classifiers on exponent + offset reach 0.84-0.85 balanced accuracy with leave-one-seizure-out
+   (22 children; chb21 is chb01 recorded later). Random 10-fold scores 2-3 points higher (exponent alone: 4-6
+   points, higher in 16-20 of 22 children). The same comparison with the 90%-overlapping windows used by Liu et
+   al. (2023, 99.95% reported) is section 7b of `RESULTS.md`.
+5. **No frontal preictal steepening, and no change in the hour before onset beyond seizure-free control hours**,
+   unlike a region-wise report on the same dataset (Ozel 2026).
 
-I chose Liu et al. (2023) because it detects seizures from aperiodic (spectral parameterization) features on
-the same CHB-MIT data and reports 99.95% accuracy with random cross-validation, which makes it a direct test of whether overlapping windows
-inflate the result.
+The sensitivity analysis repeats finding 1-2 over 128 combinations of analysis choices (spectrum, fit range, peak
+limit, baseline, fit-quality filter, muscle windows, aggregation) and measures how much each choice moves each
+patient's estimate.
 
-## How I did it
-- **Data and inclusion.** Main analysis: chb01-chb10, every seizure file plus 3 seizure-free files per patient;
-  10 of 10 included (80 recordings, 33,051 windows). Liu check: all 24 cases plus the recording before each
-  seizure file; 23 included (chb12 excluded, 3 seizure files use a different montage). A patient is included only
-  if every seizure file is present, complete against its EDF header, and processed.
-- **Features.** 18 bipolar channels, 1-45 Hz, 10 s windows, channel-averaged Welch spectra, specparam fits at
+## Data and methods
+- **Patients:** chb01-chb10 for the main analysis (55 seizures, 31,615 windows after the seizure-free rule); all
+  CHB-MIT cases for the detection check (chb12 excluded: montage change).
+- **Features:** 18 bipolar channels, 1-45 Hz, 10 s windows, channel-averaged Welch spectra, specparam fits at
   2-20 Hz (primary) and 2-40 Hz.
-- **Main contrast.** Ictal minus preictal per seizure, patient as the unit (mixed-effects model), checked against
-  fake seizures placed in seizure-free recordings.
-- **Sensitivity analysis.** The same analysis over 128 pipelines (spectrum, fit range, peak limit, baseline,
-  fit-quality filter, muscle windows, aggregation).
-- **Liu check.** Per-patient linear SVM and 3-NN, random 10-fold vs leave-one-seizure-out, with and without Liu's
-  90% window overlap; plus the hour before each seizure vs seizure-free control hours.
-
-## Results
-- The exponent change has **no consistent direction** across patients: -0.07 [-0.48, +0.34]. Its CI includes 0
-  in all 128 pipelines; only 3 of 10 patients keep the same direction in at least 90% of them.
-- The **offset rises consistently**: +0.89 [+0.52, +1.25], up in 128 of 128 pipelines, 7 of 10 patients stable.
-- With overlapping windows, random 10-fold beats leave-one-seizure-out in 22 of 23 patients (exponent + offset,
-  by 3.7 to 7.6 points); without overlap the gap is 2-3 points. Leave-one-seizure-out still reaches about 0.85.
-- No reliable aperiodic change in the hour before a seizure.
-
-Full tables: `RESULTS.md`.
+- **Contrast:** ictal minus preictal per seizure (same file, 10 min after an earlier seizure excluded), mixed model
+  with patient as a random effect, checked against matched fake seizures.
+- **Model (SIMULATED):** a Jansen-Rit sweep over excitatory (A) and inhibitory (B) gain; the 2-20 Hz exponent
+  followed alpha power more than A/B, which motivated testing real seizures.
 
 ## Limitations
-One paediatric dataset, 10 patients in the main analysis, few seizure-free recordings, scalp EEG with possible
-muscle noise, exponent estimates that depend on the fit range, and no knee model. The Liu check uses 4 features
-instead of 115, so it shows that random cross-validation inflates accuracy, not what Liu's full model would score.
+One pediatric dataset and 10 patients in the main analysis; channel-averaged scalp EEG, which can miss focal
+changes; possible muscle noise; no knee model. Medication was being tapered during monitoring, and anti-seizure
+drugs themselves flatten the exponent; sleep state differs between baselines. The detection check uses 4 features
+instead of Liu et al.'s 115, so it measures the evaluation gap, not their model's accuracy.
 
-## What I learnt
-- A group average can hide that patients go in opposite directions; the patient has to be the unit.
-- The fit range and the baseline choice can flip a result, so testing many pipelines matters more than any one.
-- Random cross-validation on overlapping EEG windows leaks information and overstates accuracy.
-- A model result (the E-I link) does not carry over to scalp EEG automatically.
+## Related work (2025-2026)
+Waveform shape drives seizure slope changes ([Heidiri 2025](https://doi.org/10.1523/jneurosci.0146-25.2025));
+consistent cortical slope changes are absent while broadband power rises ([thalamocortical SEEG, 2026](https://doi.org/10.1002/adbn.70002));
+the exponent depends on the fit range ([Boncompte 2025](https://doi.org/10.1109/tnsre.2025.3649641));
+anti-seizure drugs ([Clin Neurophysiol 2026](https://doi.org/10.1016/j.clinph.2026.2112398)) and sleep
+([Sleep 2026](https://doi.org/10.1093/sleep/zsag270)) shift it; multiverse analyses of EEG markers
+([eLife 2025](https://doi.org/10.7554/eLife.101727), [eLife 2026](https://doi.org/10.7554/eLife.111114));
+leakage in EEG evaluation ([Front Neurosci 2024](https://doi.org/10.3389/fnins.2024.1373515)).
 
-## Code and how to run
-Settings for everything are in `src/common.py`. Raw EEG and large feature CSVs are not tracked (`.gitignore`).
+## Run
+Settings are in `src/common.py`. Raw EEG is not tracked; of the feature tables only the main one is committed.
 ```bash
 conda env create -f environment.yml && conda activate p1-seizure
 python scripts/download.py && python src/extract_features.py && python src/analyze.py
-python src/sensitivity_analysis.py && python src/figures.py             
-python scripts/download.py --liu && python src/extract_features.py --liu
-python src/extract_features.py --liu --step 1 && python src/liu_check.py && python src/preictal_trajectory.py
+python src/extract_features.py --multitaper && python src/extract_features.py --max-peaks 8
+python src/extract_features.py --multitaper --max-peaks 8 && python src/extract_features.py --regions
+python src/sensitivity_analysis.py && python src/figures.py
+python scripts/download.py --liu && python src/extract_features.py --liu && python src/extract_features.py --liu --step 1
+python src/liu_check.py && python src/preictal_trajectory.py
 python src/simulate.py && python src/analyze_model.py          # Jansen-Rit (SIMULATED)
+python src/report.py                                           # writes RESULTS.md from results/
 ```
-The sensitivity analysis also needs `extract_features.py` with `--multitaper`, `--max-peaks 8`, both, and
-`--regions`. Data: CHB-MIT Scalp EEG Database (PhysioNet), fetched by `scripts/download.py`.
+Tests: `python test/test_extraction.py` and `python test/test_leakage.py`.

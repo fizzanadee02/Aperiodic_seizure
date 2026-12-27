@@ -5,14 +5,16 @@ from joblib import Parallel, delayed
 
 from common import (DATA, LIU_RESULTS as RESULTS, FIGURES, LIU_PATIENTS, WIN_S, parse_summary, summary_path,
                     selected_files, load_eeg, window_spectrum, features_path, load_analysis_windows, log_output,
-                    file_complete)
+                    file_complete, add_ap_power)
 from extract_features import fit_columns
 
 HOUR_S = 3600
 LEAD_S = HOUR_S + 600       # no earlier seizure ending within this long before onset
+CONTROL_GAP_S = 2 * HOUR_S  # control hours lie at least this far from any seizure
 MIN_COVER = 0.8
 BIN_S = 300                 # 5-min bins for the plot
-FEATS = ["exponent", "offset", "exponent_wide", "offset_wide"]
+FIT_COLS = ["exponent", "offset", "exponent_wide", "offset_wide"]
+FEATS = ["exponent", "ap10", "exponent_wide", "ap10_wide"]   # ap10 = aperiodic power at 10 Hz
 N_JOBS = int(os.environ.get("N_JOBS", 2))
 
 
@@ -41,7 +43,7 @@ def fit_windows(pid, name, t_list):
         if a < 0 or b > data.shape[1]:
             continue
         fits = fit_columns(*window_spectrum(data[:, a:b], fs))
-        out.append(dict(t0=t0, **{c: fits[c] for c in FEATS}))
+        out.append(dict(t0=t0, **{c: fits[c] for c in FIT_COLS}))
     return out
 
 
@@ -89,13 +91,17 @@ def run_seizure(pid, sid, parts):
 
 
 def control_rows(d):
-    """Seizure-free recordings used as pseudo-onsets: their last hour, from the features table."""
+    """Seizure-free recordings used as pseudo-onsets: their last hour, kept only if every window of it is at
+    least CONTROL_GAP_S from any seizure (the files just before seizure files would otherwise give 'control'
+    hours that are really 1-2 h before a seizure)."""
     q = d[d.label == "interictal"].copy()
+    ictal = d[d.label == "ictal"].groupby("patient").abs_s.apply(np.sort)
     rows = []
     for (pid, fname), g in q.groupby(["patient", "file"]):
         end = g.t0.max() + WIN_S
         g = g[g.t0 >= end - HOUR_S]
-        if len(g) < MIN_COVER * HOUR_S / WIN_S:
+        near = np.abs(g.abs_s.values[:, None] - ictal.get(pid, np.array([np.inf]))[None, :]).min() < CONTROL_GAP_S
+        if len(g) < MIN_COVER * HOUR_S / WIN_S or near:
             continue
         rows.append(g.assign(event=f"{pid}:{fname}@end", kind="control", rel_s=g.t0 - end)[
             ["patient", "event", "kind", "rel_s", "file", "t0", *FEATS]])
@@ -153,8 +159,8 @@ def plot(traj, path):
     import matplotlib.pyplot as plt
     traj = traj.assign(bin=(np.floor(traj.rel_s / BIN_S) * BIN_S + BIN_S / 2) / 60)
     fig, axes = plt.subplots(2, 2, figsize=(11, 7), sharex=True)
-    titles = {"exponent": "Exponent (slope), 2-20 Hz", "offset": "Offset, 2-20 Hz",
-              "exponent_wide": "Exponent (slope), 2-40 Hz", "offset_wide": "Offset, 2-40 Hz"}
+    titles = {"exponent": "Exponent (slope), 2-20 Hz", "ap10": "Aperiodic power at 10 Hz, 2-20 Hz fit",
+              "exponent_wide": "Exponent (slope), 2-40 Hz", "ap10_wide": "Aperiodic power at 10 Hz, 2-40 Hz fit"}
     colours = {"seizure": "#c2410c", "control": "#64748b"}
     for ax, c in zip(axes.flat, FEATS):
         for kind, col in colours.items():
@@ -193,7 +199,7 @@ if __name__ == "__main__":
     for sid, why in skipped:
         print("  skipped", sid, "-", why)
     res = Parallel(n_jobs=N_JOBS, verbose=5)(delayed(run_seizure)(*j) for j in jobs)
-    traj = pd.concat([pd.DataFrame([r for rows in res for r in rows]), control_rows(d)], ignore_index=True)
+    traj = pd.concat([add_ap_power(pd.DataFrame([r for rows in res for r in rows])), control_rows(d)], ignore_index=True)
     base = d[d.label == "interictal"]
     traj = zscore(traj, base)
     tr = trends(traj)

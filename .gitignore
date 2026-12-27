@@ -1,5 +1,6 @@
 data/chb-mit/
 results/**/chbmit_*.csv
+!results/chbmit_features.csv
 results/liu/preictal_trajectory.csv
 __pycache__/
 *.pyc
