@@ -1,0 +1,49 @@
+source,share,measure
+patient,0.36571687780904183,exponent
+spectrum,3.955782350085296e-05,exponent
+patient x spectrum,0.0013237433297116545,exponent
+range,0.0007811191192444406,exponent
+patient x range,0.272206754404104,exponent
+peaks,3.616800757214709e-05,exponent
+patient x peaks,0.001148793692412931,exponent
+baseline,0.0007793060669138194,exponent
+patient x baseline,0.2642105829610241,exponent
+r2,0.00028412976611228173,exponent
+patient x r2,0.006546781507487677,exponent
+muscle,6.271998739780659e-05,exponent
+patient x muscle,0.006163777072391551,exponent
+aggregate,2.1017758796727504e-05,exponent
+patient x aggregate,0.015991536487284377,exponent
+rest,0.06468713420700377,exponent
+patient,0.8975355783654421,aperiodic power
+spectrum,0.0002410860309215952,aperiodic power
+patient x spectrum,0.0011620867963118605,aperiodic power
+range,0.0010161354602177479,aperiodic power
+patient x range,0.006978899782191825,aperiodic power
+peaks,0.00010715143378246869,aperiodic power
+patient x peaks,0.0007158232977968565,aperiodic power
+baseline,0.020154566146708994,aperiodic power
+patient x baseline,0.037076606530636304,aperiodic power
+r2,0.00017051752563398696,aperiodic power
+patient x r2,0.01348583670586936,aperiodic power
+muscle,0.00013056438254829304,aperiodic power
+patient x muscle,0.00016757787933662332,aperiodic power
+aggregate,0.004562373703628532,aperiodic power
+patient x aggregate,0.00440028160034093,aperiodic power
+rest,0.012094914358632547,aperiodic power
+patient,0.6243618367228784,offset
+spectrum,0.0003001354544402425,offset
+patient x spectrum,0.0005158204157538128,offset
+range,9.016131893255596e-06,offset
+patient x range,0.19001399604054134,offset
+peaks,0.000268537326112596,offset
+patient x peaks,0.0013841561716643222,offset
+baseline,0.010645663047762738,offset
+patient x baseline,0.11205326178978768,offset
+r2,0.0007121546530998939,offset
+patient x r2,0.0018105385371652949,offset
+muscle,0.0002777333437707807,offset
+patient x muscle,0.004904751485880134,offset
+aggregate,0.0010937847004403537,offset
+patient x aggregate,0.012364600258391862,offset
+rest,0.03928401392041746,offset
