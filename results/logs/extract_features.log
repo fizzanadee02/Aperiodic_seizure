@@ -1,1 +1,36 @@
 80 files to process | spectrum: welch | max peaks: default
+saved results/chbmit_features.csv 
+Skipped files: none
+failed fits: 0 of 33051
+                    count  median
+patient label                    
+chb01   ictal          44    2.91
+        interictal   1080    2.07
+        preictal      982    2.49
+chb02   ictal          17    1.50
+        interictal   1080    1.69
+        preictal      371    1.49
+chb03   ictal          42    1.83
+        interictal   1080    2.09
+        preictal      861    2.02
+chb04   ictal          38    1.72
+        interictal   4319    1.82
+        preictal      664    1.43
+chb05   ictal          55    1.51
+        interictal   1081    2.08
+        preictal      686    2.54
+chb06   ictal          17    1.91
+        interictal   4320    2.13
+        preictal     1508    1.87
+chb07   ictal          33    1.53
+        interictal   4321    2.04
+        preictal      538    1.89
+chb08   ictal          92    2.74
+        interictal   1080    2.69
+        preictal      896    1.66
+chb09   ictal          28    1.58
+        interictal   3681    0.77
+        preictal      716    1.33
+chb10   ictal          47    1.91
+        interictal   2162    2.89
+        preictal     1212    2.94
