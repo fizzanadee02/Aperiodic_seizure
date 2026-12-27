@@ -1,14 +1,15 @@
 """Main analysis: how aperiodic parameters change during seizures (CHB-MIT, seizure = unit, patient = inference).
 
 python src/analyze.py [--no-null]   outputs in results/ (patient_level, seizure_level, band_power_changes,
-                                    regional, detection_check); log in results/logs/analyze.log"""
+                                    regional, rhythm, null_contrast); log in <results>/logs/analyze.log
+Set COHORT=replication for the replication cohort (chb11-chb24)."""
 import os
 import sys
 import warnings
 import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon, spearmanr, pearsonr, chi2, t as t_dist
-from common import (RESULTS, WIN_S, BANDS, RANGE_NAME, TILT, MIN_R2, ARTIFACT_PCT, FIT_SETTINGS, AP_FREQ, SAME_CHILD,
+from common import (RESULTS, WIN_S, BANDS, RANGE_NAME, TILT, MIN_R2, ARTIFACT_PCT, FIT_SETTINGS, AP_FREQ,
                     tilt, load_analysis_windows, features_path, regions_path, log_output)
 
 N_POOL, N_PAT = 10000, 3000      # null contrast: pooled draws, and replicates per patient
@@ -164,63 +165,35 @@ def regional(d):
     return t
 
 
-# ---------------------------------------------------------------- 3. detection check
-DETECTION_FEATURES = {"exponent": ["exponent", "exponent_wide"], "offset": ["offset", "offset_wide"],
-                      "exponent + offset": ["exponent", "exponent_wide", "offset", "offset_wide"]}
-
-
-def detection_table(d):
-    """Per-patient ictal vs preictal classifiers (linear SVM and 3-NN, as in Liu et al. 2023) on preictal windows
-    just before each onset, in equal number. Random 10-fold CV (windows of one seizure in training and test) vs
-    leave-one-seizure-out (each test seizure unseen)."""
-    from sklearn.model_selection import StratifiedKFold, LeaveOneGroupOut, cross_val_predict
-    from sklearn.pipeline import make_pipeline
-    from sklearn.preprocessing import StandardScaler
-    from sklearn.svm import SVC
-    from sklearn.neighbors import KNeighborsClassifier
-    from sklearn.metrics import balanced_accuracy_score as bacc
-    classifiers = {"linear SVM": lambda: SVC(kernel="linear"), "3-NN": lambda: KNeighborsClassifier(3)}
-    rows = []
-    for pid, g in d[d.seizure > 0].groupby("patient"):
-        parts = [pd.concat([s[s.label == "ictal"], s[s.label == "preictal"].nlargest((s.label == "ictal").sum(), "t0")])
-                 .assign(group=f"{f}#{k}") for (f, k), s in g.groupby(["file", "seizure"])
-                 if (s.label == "ictal").any() and (s.label == "preictal").any()]
-        if len(parts) < 2:
-            continue
-        w = pd.concat(parts)
-        for fname, cols in DETECTION_FEATURES.items():
-            ok = ~w[cols].isna().any(axis=1)
-            X, y, grp = w.loc[ok, cols].values, (w.loc[ok, "label"] == "ictal").astype(int).values, w.loc[ok, "group"].values
-            if np.bincount(y, minlength=2).min() < 2:
-                continue
-            for cname, make in classifiers.items():
-                clf = make_pipeline(StandardScaler(), make())
-                rnd = cross_val_predict(clf, X, y, cv=StratifiedKFold(min(10, np.bincount(y).min()), shuffle=True, random_state=0))
-                loso = cross_val_predict(clf, X, y, cv=LeaveOneGroupOut(), groups=grp)
-                rows.append(dict(patient=pid, classifier=cname, features=fname, seizures=len(parts), windows=len(y),
-                                 random_10fold=bacc(y, rnd), leave_one_seizure_out=bacc(y, loso)))
-    return pd.DataFrame(rows)
-
-
-def detection_summary(t):
-    """Mean over INDIVIDUALS (chb21 averaged with chb01, the same child) per classifier x features."""
-    t = t.assign(child=t.patient.replace(SAME_CHILD))
-    rows = []
-    for (c, f), g in t.groupby(["classifier", "features"], sort=False):
-        g = g.groupby("child")[["random_10fold", "leave_one_seizure_out"]].mean()
-        gap = g.random_10fold - g.leave_one_seizure_out
-        rows.append(dict(classifier=c, features=f, children=len(g), random_10fold=g.random_10fold.mean(),
-                         leave_one_seizure_out=g.leave_one_seizure_out.mean(), gap=gap.mean(),
-                         random_higher_in=int((gap > 0).sum()), wilcoxon_p=wilcoxon_p(gap)))
-    return pd.DataFrame(rows)
-
-
-def detection_check(d):
-    header("DETECTION CHECK: random 10-fold vs leave-one-seizure-out (balanced accuracy)")
-    t = detection_table(d)
-    if len(t):
-        print(detection_summary(t).round(3).to_string(index=False))
-    return t
+# ---------------------------------------------------------------- 3. the seizure's rhythm sets the direction
+def rhythm(d, sl):
+    """Per seizure: its dominant ictal rhythm (median frequency of the strongest 2-40 Hz peak over its ictal
+    windows) against its exponent change. Mixed model: change ~ log2(frequency) + (1 | patient); the slope is the
+    exponent change per doubling of rhythm frequency. Also: share of the between-patient variance it explains."""
+    import statsmodels.formula.api as smf
+    if "peak_freq" not in d:
+        print("\n(rhythm test skipped: features have no peak_freq column; rerun extract_features.py)")
+        return None
+    header("RHYTHM: dominant ictal rhythm frequency vs exponent change (2-20 Hz)")
+    f = d[(d.label == "ictal") & (d.seizure > 0)].groupby(KEYS).peak_freq.median().rename("rhythm_hz")
+    s = sl[sl["range"] == RANGE_NAME["exponent"]].merge(f.reset_index(), on=KEYS).dropna(subset=["rhythm_hz"])
+    s["log2_hz"] = np.log2(s.rhythm_hz)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        m = smf.mixedlm("ictal_minus_pre ~ log2_hz", s, groups=s["patient"]).fit(reml=True)
+    lo, hi = m.conf_int().loc["log2_hz"]
+    base = mixed_model(s)
+    explained = 1 - float(m.cov_re.iloc[0, 0]) / base["sd_between"] ** 2
+    rw, pw, dof = rm_corr(s, "log2_hz", "ictal_minus_pre")
+    print(f"{len(s)} seizures, {s.patient.nunique()} patients | slope {m.fe_params['log2_hz']:+.2f} per doubling of "
+          f"frequency [95% CI {lo:+.2f}, {hi:+.2f}], p = {m.pvalues['log2_hz']:.2g} | within-patient r {rw:.2f} "
+          f"(p {pw:.2g}) | between-patient variance explained {100 * explained:.0f}%")
+    s["band"] = np.where(s.rhythm_hz < 8, "slow (< 8 Hz)", "fast (>= 8 Hz)")
+    print(s.groupby("band").agg(seizures=("ictal_minus_pre", "size"), steeper=("ictal_minus_pre", lambda v: int((v > 0).sum())),
+                                median_change=("ictal_minus_pre", "median"), median_hz=("rhythm_hz", "median")).round(2).to_string())
+    return s[KEYS + ["rhythm_hz", "ictal_minus_pre", "band"]].assign(
+        slope=m.fe_params["log2_hz"], slope_ci_low=lo, slope_ci_high=hi, slope_p=m.pvalues["log2_hz"],
+        within_r=rw, between_variance_explained=explained)
 
 
 # ---------------------------------------------------------------- 4. null contrast
@@ -281,7 +254,7 @@ if __name__ == "__main__":
     fit_quality(d)
     pl, sl = contrasts(d)
     out = {"patient_level": pl, "seizure_level": sl, "baseline": baseline_table(d), "band_power_changes": band_changes(d, sl),
-           "regional": regional(d), "detection_check": detection_check(d)}
+           "regional": regional(d), "rhythm": rhythm(d, sl)}
     for name, t in out.items():
         if t is not None:
             t.to_csv(f"{RESULTS}/{name}.csv", index=name in ("band_power_changes", "baseline"))

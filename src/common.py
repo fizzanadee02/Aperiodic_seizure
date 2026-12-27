@@ -3,17 +3,16 @@ import re
 import numpy as np
 import pandas as pd
 
-#paths and patients
+#paths and patients: two cohorts, chosen with the environment variable COHORT (default: discovery)
+# chb21 is the same child as chb01 (recorded 1.5 years later), so it is left out of the replication cohort.
+COHORTS = {"discovery": [f"chb{i:02d}" for i in range(1, 11)],
+           "replication": [f"chb{i:02d}" for i in range(11, 25) if i != 21]}
+COHORT = os.environ.get("COHORT", "discovery")
+PATIENTS = COHORTS[COHORT]
 DATA = os.environ.get("CHBMIT_DIR", "data/chb-mit")
-RESULTS = "results"
-FIGURES = "figures"
-PATIENTS = ["chb01", "chb02", "chb03", "chb04", "chb05", "chb06", "chb07", "chb08", "chb09", "chb10"]
+RESULTS = "results" if COHORT == "discovery" else f"results/{COHORT}"
+FIGURES = "figures" if COHORT == "discovery" else f"figures/{COHORT}"
 N_SEIZURE_FREE_FILES = 3          # seizure-free recordings downloaded per patient
-# detection check against Liu et al. (2023): all 24 cases, outputs in their own folder
-LIU_PATIENTS = [f"chb{i:02d}" for i in range(1, 25)]
-LIU_RESULTS = f"{RESULTS}/liu"
-# chb21 is the same child as chb01, recorded 1.5 years later: 24 cases are 23 individuals
-SAME_CHILD = {"chb21": "chb01"}
 
 # EEG preprocessing
 COMMON = ["FP1-F7", "F7-T7", "T7-P7", "P7-O1", "FP1-F3", "F3-C3", "C3-P3",
@@ -78,10 +77,8 @@ def parse_variant(argv):
     return method, max_peaks
 
 
-def features_path(method="welch", max_peaks=None, liu=False, step=WIN_S):
-    """results/chbmit_features<variant>.csv; for the Liu check results/liu/chbmit_features[_step<N>].csv."""
-    if liu:
-        return f"{LIU_RESULTS}/chbmit_features{'' if step == WIN_S else f'_step{step}'}.csv"
+def features_path(method="welch", max_peaks=None):
+    """<results>/chbmit_features<variant>.csv"""
     return f"{RESULTS}/chbmit_features{variant_tag(method, max_peaks)}.csv"
 
 
@@ -153,14 +150,10 @@ def summary_path(pid):
     return f"{DATA}/{pid}/{pid}-summary.txt"
 
 
-def selected_files(pid, liu=False):
-    """Recordings used for a patient: every seizure file and the first N_SEIZURE_FREE_FILES seizure-free ones.
-    The Liu check (liu=True) also takes the recording just before each seizure file, so that the hour before
-    onset can be followed across files."""
+def selected_files(pid):
+    """Recordings used for a patient: every seizure file and the first N_SEIZURE_FREE_FILES seizure-free ones."""
     rec = list_recordings(summary_path(pid))
-    files, seiz = rec.file.tolist(), rec[rec.n_seizures > 0].file.tolist()
-    before = [files[files.index(f) - 1] for f in seiz if files.index(f) > 0] if liu else []
-    return list(dict.fromkeys(seiz + before + rec[rec.n_seizures == 0].file.tolist()[:N_SEIZURE_FREE_FILES]))
+    return rec[rec.n_seizures > 0].file.tolist() + rec[rec.n_seizures == 0].file.tolist()[:N_SEIZURE_FREE_FILES]
 
 
 def seizures_in(summ, fname):
