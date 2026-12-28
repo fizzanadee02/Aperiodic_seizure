@@ -38,6 +38,17 @@ All tables are in `RESULTS.md`, written by `src/report.py` from the files in `re
   power inside the fit range (the offset replicated less well: above zero in 70 of 128 replication analyses).
 - A plausible mechanism can fail its test: the dominant-rhythm hypothesis did not hold, and that is a result too.
 
+## Tools
+- **Python 3.11** in a **conda** environment (`environment.yml`), versions pinned so results reproduce.
+- **MNE-Python** 1.13: reading EDF files, channel selection, band-pass filtering, multitaper spectra.
+- **specparam** 2.0 (formerly FOOOF): fitting the aperiodic exponent, offset and peaks of each spectrum.
+- **SciPy** 1.17: Welch spectra and Wilcoxon tests. The Jansen-Rit model is integrated step by step in NumPy.
+- **statsmodels** 0.15: mixed models with the patient as a random effect, FDR correction.
+- **NumPy** 2.4, **pandas** 3.0: arrays and the feature tables; **joblib**: processing files in parallel.
+- **Matplotlib** 3.11: all figures. **edfio**: writes a synthetic EDF for the extraction test.
+- **Data:** CHB-MIT Scalp EEG Database from PhysioNet (or its AWS open-data mirror).
+- **Git and GitHub** for version control; every result and log is committed with the code that made it.
+
 ## Papers that inspired it
 - Gao, Peterson & Voytek 2017, the exponent as a readout of E-I balance: [doi:10.1016/j.neuroimage.2017.06.078](https://doi.org/10.1016/j.neuroimage.2017.06.078)
 - Donoghue et al. 2020, spectral parameterization (specparam/FOOOF): [doi:10.1038/s41593-020-00744-x](https://doi.org/10.1038/s41593-020-00744-x)

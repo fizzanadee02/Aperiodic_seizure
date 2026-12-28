@@ -13,5 +13,4 @@ dependencies:
       - mne==1.13.2
       - specparam==2.0.0rc7
       - statsmodels==0.15.0
-      - scikit-learn==1.9.1
       - edfio==0.4.18             # tests only (writes a synthetic EDF)
