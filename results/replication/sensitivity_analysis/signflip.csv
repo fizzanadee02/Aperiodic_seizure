@@ -1,0 +1,4 @@
+measure,patients,analyses,significant,expected_under_null,p_count
+exponent,11,128,0,6.375,1.0
+aperiodic power,11,128,128,6.375,0.021484375
+offset,11,128,36,6.375,0.0625

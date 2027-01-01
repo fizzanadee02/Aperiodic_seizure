@@ -71,7 +71,7 @@ for cohort, res in COHORT_DIRS.items():
     section("The seizure's rhythm and the exponent direction", f"{res}/rhythm.csv", rhythm, f"`{run}python src/analyze.py`")
     section("Exponent change vs power redistribution", f"{res}/band_power_changes.csv",
             lambda bd: redistribution(bd, res), f"`{run}python src/analyze.py`")
-    section("Exponent change by baseline and baseline state", f"{res}/baseline.csv", lambda t: table(t, "{:+.2f}"),
+    section("Exponent change by baseline and baseline state", f"{res}/baseline.csv", lambda t: table(t.fillna("-"), "{:+.2f}"),
             f"`{run}python src/analyze.py`")
     section("Null contrast (fake seizures in seizure-free recordings)", f"{res}/null_contrast.csv", table,
             f"`{run}python src/analyze.py` (without --no-null)")

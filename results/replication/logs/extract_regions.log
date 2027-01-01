@@ -1,0 +1,44 @@
+123 files to process | spectrum: welch | max peaks: default
+saved results/replication/chbmit_regions.csv 
+Skipped files: [('chb12_27.edf', "missing channels ['FP1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'FP1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'FP2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'FP2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'FZ-CZ', 'CZ-PZ']"), ('chb12_28.edf', "missing channels ['FP1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'FP1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'FP2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'FP2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'FZ-CZ', 'CZ-PZ']"), ('chb12_29.edf', "missing channels ['FP1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'FP1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'FP2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'FP2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'FZ-CZ', 'CZ-PZ']")]
+failed fits: 0 of 76845
+                    count  median
+patient label                    
+chb11   ictal         410    2.25
+        interictal    900    1.81
+        preictal     1765    1.71
+chb12   ictal         510    1.44
+        interictal    900    1.63
+        preictal     6680    2.02
+chb13   ictal         260    2.71
+        interictal    900    1.42
+        preictal     5090    2.06
+chb14   ictal          85    1.78
+        interictal    900    2.81
+        preictal     6080    2.71
+chb15   ictal        1015    1.28
+        interictal    900    1.05
+        preictal     7955    1.26
+chb16   ictal          55    1.05
+        interictal    900    1.72
+        preictal     4395    1.68
+chb17   ictal         145    1.97
+        interictal    900    2.39
+        preictal     2685    1.89
+chb18   ictal         155    2.25
+        interictal    905    2.00
+        preictal     4080    1.78
+chb19   ictal         120    1.03
+        interictal    900    1.78
+        preictal     1935    2.25
+chb20   ictal         150    1.63
+        interictal    900    1.31
+        preictal     3980    2.19
+chb22   ictal         105    1.98
+        interictal    900    2.19
+        preictal     2420    1.48
+chb23   ictal         225    2.01
+        interictal   2615    1.69
+        preictal     4435    1.58
+chb24   ictal         265    2.16
+        preictal     9325    2.29
