@@ -1,0 +1,36 @@
+80 files to process | spectrum: multitaper | max peaks: 8
+saved results/chbmit_features_multitaper_peaks8.csv 
+Skipped files: none
+failed fits: 0 of 33051
+                    count  median
+patient label                    
+chb01   ictal          44    2.98
+        interictal   1080    2.08
+        preictal      982    2.50
+chb02   ictal          17    1.49
+        interictal   1080    1.68
+        preictal      371    1.49
+chb03   ictal          42    1.78
+        interictal   1080    2.10
+        preictal      861    2.02
+chb04   ictal          38    1.69
+        interictal   4319    1.82
+        preictal      664    1.45
+chb05   ictal          55    1.55
+        interictal   1081    2.06
+        preictal      686    2.58
+chb06   ictal          17    1.93
+        interictal   4320    2.15
+        preictal     1508    1.89
+chb07   ictal          33    1.55
+        interictal   4321    2.09
+        preictal      538    1.96
+chb08   ictal          92    2.70
+        interictal   1080    2.74
+        preictal      896    1.64
+chb09   ictal          28    1.59
+        interictal   3681    0.77
+        preictal      716    1.35
+chb10   ictal          47    2.05
+        interictal   2162    2.88
+        preictal     1212    2.98

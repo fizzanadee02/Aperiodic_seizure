@@ -121,6 +121,21 @@ def fig_exponent_vs_redistribution(sz, bd):
     save(fig, "fig_exponent_vs_redistribution.png")
 
 
+def fig_rhythm(r):
+    """Each seizure's dominant rhythm against its exponent change, one colour per patient."""
+    fig, ax = plt.subplots(figsize=(6, 4.2))
+    for i, (p, q) in enumerate(r.groupby("patient")):
+        ax.scatter(q.rhythm_hz, q.ictal_minus_pre, s=26, label=p, color=plt.cm.tab20(i % 20))   # 20 distinct colours
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([2, 4, 8, 16, 32], ["2", "4", "8", "16", "32"])
+    ax.axhline(0, color="grey", lw=0.8, ls="--")
+    h = r.iloc[0]
+    ax.set(xlabel="dominant ictal rhythm (Hz)", ylabel="exponent change, ictal - preictal (2-20 Hz)",
+           title=f"REAL DATA: {h.slope:+.2f} per doubling of frequency [{h.slope_ci_low:+.2f}, {h.slope_ci_high:+.2f}]")
+    ax.legend(fontsize=6, ncol=2, frameon=False)
+    save(fig, "fig_rhythm_vs_exponent.png")
+
+
 #diagnostics (read EDF files)
 FIT_EXAMPLE = ("chb02", "chb02_01.edf", 600)
 RANGE_CHECK_FILES = [("chb01", "chb01_01.edf"), ("chb02", "chb02_01.edf"), ("chb03", "chb03_01.edf")]
@@ -182,6 +197,8 @@ if __name__ == "__main__":
             fig_exponent_change_by_patient(sz)
             fig_band_power_change(bd)
             fig_exponent_vs_redistribution(sz, bd)
+            if os.path.exists(f"{RESULTS}/rhythm.csv"):
+                fig_rhythm(pd.read_csv(f"{RESULTS}/rhythm.csv"))
         else:
             fig_fit_example()
             table_fit_ranges()

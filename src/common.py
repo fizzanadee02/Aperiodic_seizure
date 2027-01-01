@@ -3,29 +3,29 @@ import re
 import numpy as np
 import pandas as pd
 
-#paths and patients
+
+COHORTS = {"discovery": [f"chb{i:02d}" for i in range(1, 11)],
+           "replication": [f"chb{i:02d}" for i in range(11, 25) if i != 21]}
+COHORT = os.environ.get("COHORT", "discovery")
+PATIENTS = COHORTS[COHORT]
 DATA = os.environ.get("CHBMIT_DIR", "data/chb-mit")
-RESULTS = "results"
-FIGURES = "figures"
-PATIENTS = ["chb01", "chb02", "chb03", "chb04", "chb05", "chb06", "chb07", "chb08", "chb09", "chb10"]
+RESULTS = "results" if COHORT == "discovery" else f"results/{COHORT}"
+FIGURES = "figures" if COHORT == "discovery" else f"figures/{COHORT}"
 N_SEIZURE_FREE_FILES = 3          # seizure-free recordings downloaded per patient
-# detection check against Liu et al. (2023): all 24 cases, outputs in their own folder
-LIU_PATIENTS = [f"chb{i:02d}" for i in range(1, 25)]
-LIU_RESULTS = f"{RESULTS}/liu"
 
 # EEG preprocessing
 COMMON = ["FP1-F7", "F7-T7", "T7-P7", "P7-O1", "FP1-F3", "F3-C3", "C3-P3",
           "P3-O1", "FP2-F4", "F4-C4", "C4-P4", "P4-O2", "FP2-F8", "F8-T8",
           "T8-P8", "P8-O2", "FZ-CZ", "CZ-PZ"]
 BANDPASS = (1.0, 45.0)
-WELCH_SEG_S = 4                   # Welch segment length (s)
+WELCH_SEG_S = 4                   
 
 #window labels
-WIN_S = 10                        # window length (s)
-PRE_S = 30 * 60                   # preictal = up to this long before onset, same file
-POSTICTAL_S = 10 * 60             # windows this soon after an earlier seizure are never preictal
-MIN_ICTAL_OVERLAP = 0.5           # ictal = at least this fraction of the window inside a seizure
-GAP_S = 3600                      # seizure-free windows must be this far from any seizure
+WIN_S = 10                        
+PRE_S = 30 * 60                  
+POSTICTAL_S = 10 * 60            
+MIN_ICTAL_OVERLAP = 0.5          
+GAP_S = 3600                      
 
 #spectral parameterization
 PRIMARY = (2, 20)
@@ -40,11 +40,18 @@ TILT = {"exponent": ("8-20 Hz", "2-8 Hz"), "exponent_wide": ("20-40 Hz", "2-8 Hz
 QC_BANDS = {"delta 1-4 Hz": (1, 4), "beta 13-30 Hz": (13, 30), "hf 30-45 Hz": (30, 45)}
 
 #sensitivity analyses
-MIN_R2 = 0.8                      # fit-quality threshold for the R2 sensitivity analysis
-# muscle (EMG) is broadband: it flattens the 30-45 Hz spectrum, whereas brain activity falls off steeply there.
-# A window is flagged when its 30-45 Hz log-log slope is flatter than this percentile of the patient's own
-# seizure-free windows. Judging SHAPE, not power, avoids flagging seizures merely because they raise power.
+MIN_R2 = 0.8                     
 ARTIFACT_PCT = 97.5
+AP_FREQ = 10                      
+
+
+def add_ap_power(d):
+    """Adds ap10 (2-20 Hz fit) and ap10_wide (2-40 Hz fit): fitted aperiodic log10 power at AP_FREQ."""
+    d = d.copy()
+    for sfx in ["", "_wide"]:
+        if f"offset{sfx}" in d and f"exponent{sfx}" in d:
+            d[f"ap{AP_FREQ}{sfx}"] = d[f"offset{sfx}"] - d[f"exponent{sfx}"] * np.log10(AP_FREQ)
+    return d
 
 
 def variant_tag(method="welch", max_peaks=None):
@@ -62,10 +69,8 @@ def parse_variant(argv):
     return method, max_peaks
 
 
-def features_path(method="welch", max_peaks=None, liu=False, step=WIN_S):
-    """results/chbmit_features<variant>.csv; for the Liu check results/liu/chbmit_features[_step<N>].csv."""
-    if liu:
-        return f"{LIU_RESULTS}/chbmit_features{'' if step == WIN_S else f'_step{step}'}.csv"
+def features_path(method="welch", max_peaks=None):
+    """<results>/chbmit_features<variant>.csv"""
     return f"{RESULTS}/chbmit_features{variant_tag(method, max_peaks)}.csv"
 
 
@@ -75,7 +80,7 @@ REGIONS = {"frontal": ["FP1-F7", "FP1-F3", "FP2-F4", "FP2-F8"],
            "left temporal": ["F7-T7", "T7-P7"],
            "right temporal": ["F8-T8", "T8-P8"],
            "occipital": ["P7-O1", "P3-O1", "P4-O2", "P8-O2"]}
-REGION_INTERICTAL_EVERY = 6       # regional fits use every 6th seizure-free window (one per minute) to save time
+REGION_INTERICTAL_EVERY = 6       
 
 
 def regions_path():
@@ -137,14 +142,10 @@ def summary_path(pid):
     return f"{DATA}/{pid}/{pid}-summary.txt"
 
 
-def selected_files(pid, liu=False):
-    """Recordings used for a patient: every seizure file and the first N_SEIZURE_FREE_FILES seizure-free ones.
-    The Liu check (liu=True) also takes the recording just before each seizure file, so that the hour before
-    onset can be followed across files."""
+def selected_files(pid):
+    """Recordings used for a patient: every seizure file and the first N_SEIZURE_FREE_FILES seizure-free ones."""
     rec = list_recordings(summary_path(pid))
-    files, seiz = rec.file.tolist(), rec[rec.n_seizures > 0].file.tolist()
-    before = [files[files.index(f) - 1] for f in seiz if files.index(f) > 0] if liu else []
-    return list(dict.fromkeys(seiz + before + rec[rec.n_seizures == 0].file.tolist()[:N_SEIZURE_FREE_FILES]))
+    return rec[rec.n_seizures > 0].file.tolist() + rec[rec.n_seizures == 0].file.tolist()[:N_SEIZURE_FREE_FILES]
 
 
 def seizures_in(summ, fname):
@@ -185,7 +186,6 @@ def load_eeg(path):
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="Channel names are not unique")
         raw = mne.io.read_raw_edf(path, preload=True, verbose=False)
-    # MNE renames duplicated channel names (e.g. T8-P8 -> T8-P8-0, T8-P8-1); keep the first copy
     raw.rename_channels(lambda n: n[:-2] if n.endswith("-0") else n)
     missing = [c for c in COMMON if c not in raw.ch_names]
     if missing:
@@ -252,7 +252,6 @@ def label_window_id(t0, t1, seizures):
         return "other", 0
     for k, (s, e) in enumerate(order):
         if s - PRE_S <= t0 and t1 <= s:
-            # a window shortly after an earlier seizure in the same file is post-ictal, not preictal
             if any(e2 <= t0 < e2 + POSTICTAL_S for _, e2 in order):
                 return "other", 0
             return "preictal", k + 1
@@ -318,7 +317,7 @@ def seizure_free_mask(d):
 
 def load_analysis_windows(path=None, verbose=True):
     """Features of included patients, with interictal windows closer than GAP_S to a seizure removed."""
-    d = pd.read_csv(path or features_path())
+    d = add_ap_power(pd.read_csv(path or features_path()))
     need = {"file_start", "overlap", "exponent", "exponent_wide", "patient", "file", "label", "t0", "seizure",
             "hf_slope", *BANDS, *QC_BANDS}
     if need - set(d.columns):
