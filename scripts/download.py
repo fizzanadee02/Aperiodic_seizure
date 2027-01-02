@@ -1,4 +1,3 @@
-
 import glob
 import os
 import sys
@@ -53,6 +52,8 @@ def fetch_with_retries(url, dest, ok):
 
 def download():
     failed = []
+    if not fetch_with_retries(f"{BASE}/SUBJECT-INFO", f"{DATA}/SUBJECT-INFO", lambda p: os.path.exists(p) and os.path.getsize(p) > 0):
+        failed.append("SUBJECT-INFO")            # age and sex of each case (chb24 is not listed)
     for pid in PATIENTS:
         summ = summary_path(pid)
         if not fetch_with_retries(f"{BASE}/{pid}/{pid}-summary.txt", summ,

@@ -1,5 +1,7 @@
 import os
+import numpy as np
 import pandas as pd
+from scipy.stats import spearmanr, mannwhitneyu
 from analyze import mixed_model, rm_corr, MEASURES, KEYS
 from common import TILT, RANGE_NAME, tilt
 
@@ -40,6 +42,31 @@ def rhythm(r):
             f"({len(r)} seizures, {r.patient.nunique()} patients).\n\n" + table(by))
 
 
+def held_out(h):
+    h = h.iloc[0]
+    return (f"A seizure's exponent direction, predicted from the same child's other seizures, is right "
+            f"**{100 * h.accuracy:.0f}%** of the time; chance (seizures shuffled between children) is "
+            f"{100 * h.chance:.0f}% (95% up to {100 * h.chance_95:.0f}%), permutation p = {h.p:.2g} "
+            f"({h.seizures:.0f} seizures, {h.patients:.0f} patients).\n")
+
+
+def traits():
+    """Pools both cohorts' child_traits.csv: does any trait explain a child's exponent direction?"""
+    t = pd.concat([pd.read_csv(f"{r}/child_traits.csv") for r in COHORT_DIRS.values()])
+    rows = []
+    for c in ["age", "seizure_s", "seizure_free_exponent", "muscle_pct"]:
+        x = t.dropna(subset=[c, "change"])
+        rho, p = spearmanr(x[c], x.change)
+        rows.append(dict(trait=c, test="Spearman rho", value=rho, p=p, children=len(x)))
+    if "sex" in t:
+        f, m = t[t.sex == "F"].change, t[t.sex == "M"].change
+        rows.append(dict(trait="sex (M - F, mean change)", test="Mann-Whitney", value=m.mean() - f.mean(),
+                         p=mannwhitneyu(m, f).pvalue, children=len(f) + len(m)))
+    return (f"Both cohorts pooled ({len(t)} children). Each trait against the child's mean exponent change "
+            f"(2-20 Hz); age and sex come from PhysioNet's SUBJECT-INFO, which does not list chb24.\n\n"
+            + table(pd.DataFrame(rows)))
+
+
 def redistribution(bd, res):
     sl = pd.read_csv(f"{res}/seizure_level.csv")
     rows = []
@@ -69,6 +96,8 @@ for cohort, res in COHORT_DIRS.items():
     section("Seizure contrast (ictal - preictal per seizure; mixed model, patient random effect)",
             f"{res}/seizure_level.csv", main_effects, f"`{run}python src/analyze.py`")
     section("The seizure's rhythm and the exponent direction", f"{res}/rhythm.csv", rhythm, f"`{run}python src/analyze.py`")
+    section("Held-out seizure: does a child's direction generalise?", f"{res}/held_out.csv", held_out,
+            f"`{run}python src/analyze.py`")
     section("Exponent change vs power redistribution", f"{res}/band_power_changes.csv",
             lambda bd: redistribution(bd, res), f"`{run}python src/analyze.py`")
     section("Exponent change by baseline and baseline state", f"{res}/baseline.csv", lambda t: table(t.fillna("-"), "{:+.2f}"),
@@ -79,5 +108,9 @@ for cohort, res in COHORT_DIRS.items():
             f"`{run}python src/extract_features.py --regions` then `{run}python src/analyze.py`")
     section("Sensitivity analysis (128 analyses)", f"{res}/sensitivity_analysis/specs.csv", lambda t: sensitivity(t, res),
             f"the four extractions, then `{run}python src/sensitivity_analysis.py`")
+lines.append("\n## Both cohorts\n")
+paths = [f"{r}/child_traits.csv" for r in COHORT_DIRS.values()]
+lines.append("\n### What explains a child's exponent direction?\n")
+lines.append(traits() if all(map(os.path.exists, paths)) else "_Not run: run `python src/analyze.py` for both cohorts._\n")
 open("RESULTS.md", "w").write("\n".join(lines))
 print("wrote RESULTS.md")

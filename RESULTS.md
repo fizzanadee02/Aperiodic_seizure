@@ -26,6 +26,11 @@ Exponent change per doubling of the seizure's rhythm frequency: **-0.17** (95% C
 | slow (< 8 Hz) | 42 | 22 | 0.0365 |
 
 
+### Held-out seizure: does a child's direction generalise?
+
+A seizure's exponent direction, predicted from the same child's other seizures, is right **71%** of the time; chance (seizures shuffled between children) is 50% (95% up to 64%), permutation p = 0.009 (55 seizures, 10 patients).
+
+
 ### Exponent change vs power redistribution
 
 | exponent | within_patient_r | p | seizures |
@@ -101,6 +106,11 @@ Exponent change per doubling of the seizure's rhythm frequency: **-0.00** (95% C
 | slow (< 8 Hz) | 57 | 27 | -0.0441 |
 
 
+### Held-out seizure: does a child's direction generalise?
+
+A seizure's exponent direction, predicted from the same child's other seizures, is right **82%** of the time; chance (seizures shuffled between children) is 52% (95% up to 62%), permutation p = 0.0005 (92 seizures, 12 patients).
+
+
 ### Exponent change vs power redistribution
 
 | exponent | within_patient_r | p | seizures |
@@ -153,3 +163,19 @@ Exponent change per doubling of the seizure's rhythm frequency: **-0.00** (95% C
 | exponent | 128 | -0.126 | 0 | 0 | 128 | 6 | 0 (6.4 expected) |
 | aperiodic power | 128 | 0.568 | 128 | 0 | 128 | 10 | 128 (6.4 expected) |
 | offset | 128 | 0.401 | 70 | 0 | 128 | 8 | 36 (6.4 expected) |
+
+
+## Both cohorts
+
+
+### What explains a child's exponent direction?
+
+Both cohorts pooled (22 children). Each trait against the child's mean exponent change (2-20 Hz); age and sex come from PhysioNet's SUBJECT-INFO, which does not list chb24.
+
+| trait | test | value | p | children |
+|---|---|---|---|---|
+| age | Spearman rho | -0.0605 | 0.794 | 21 |
+| seizure_s | Spearman rho | 0.178 | 0.428 | 22 |
+| seizure_free_exponent | Spearman rho | -0.229 | 0.319 | 21 |
+| muscle_pct | Spearman rho | 0.156 | 0.488 | 22 |
+| sex (M - F, mean change) | Mann-Whitney | 0.249 | 0.603 | 21 |

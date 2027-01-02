@@ -4,7 +4,7 @@ import warnings
 import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon, spearmanr, pearsonr, chi2, t as t_dist
-from common import (RESULTS, WIN_S, BANDS, RANGE_NAME, TILT, MIN_R2, ARTIFACT_PCT, FIT_SETTINGS, AP_FREQ,
+from common import (DATA, RESULTS, WIN_S, BANDS, RANGE_NAME, TILT, MIN_R2, ARTIFACT_PCT, FIT_SETTINGS, AP_FREQ,
                     tilt, load_analysis_windows, features_path, regions_path, log_output)
 
 N_POOL, N_PAT = 10000, 3000      # null contrast: pooled draws, and replicates per patient
@@ -122,7 +122,9 @@ def baseline_table(d):
                       for b in ["preictal", "seizure-free"]})
     t["state difference (preictal - seizure-free)"] = db.preictal - db.interictal
     print(t.round(2).to_string())
-    print(f"direction flips with the baseline in {int((np.sign(t.preictal) != np.sign(t['seizure-free'])).sum())} of {len(t)} patients")
+    both = t.dropna(subset=["preictal", "seizure-free"])     # only children that have both baselines
+    flips = int((np.sign(both.preictal) != np.sign(both["seizure-free"])).sum())
+    print(f"direction flips with the baseline in {flips} of {len(both)} patients")
     return t
 
 
@@ -191,6 +193,49 @@ def rhythm(d, sl):
         within_r=rw, between_variance_explained=explained)
 
 
+#5. does a child's direction generalise, and what might explain it
+def held_out(sl, n_perm=2000, seed=0):
+    """Each seizure's exponent direction is predicted from the mean of the same child's other seizures.
+    Chance: the same prediction with seizures shuffled between children."""
+    header("HELD-OUT SEIZURE: do a child's other seizures predict this seizure's direction? (2-20 Hz)")
+    s = sl[sl["range"] == RANGE_NAME["exponent"]]
+    s = s[s.groupby("patient").patient.transform("size") >= 2].reset_index(drop=True)
+    y = s.ictal_minus_pre
+
+    def accuracy(patients):
+        g = y.groupby(patients)
+        others = (g.transform("sum") - y) / (g.transform("size") - 1)
+        return float((np.sign(others) == np.sign(y)).mean())
+
+    real = accuracy(s.patient.values)
+    rng = np.random.default_rng(seed)
+    null = np.array([accuracy(rng.permutation(s.patient.values)) for _ in range(n_perm)])
+    p = (1 + (null >= real).sum()) / (n_perm + 1)
+    print(f"{len(s)} seizures, {s.patient.nunique()} patients | correct direction {100 * real:.0f}% | chance "
+          f"{100 * null.mean():.0f}% (95% up to {100 * np.quantile(null, 0.95):.0f}%) | permutation p = {p:.2g}")
+    return pd.DataFrame([{"seizures": len(s), "patients": s.patient.nunique(), "accuracy": real,
+                          "chance": null.mean(), "chance_95": np.quantile(null, 0.95), "p": p}])
+
+
+def child_traits(d, sl):
+    """One row per child: mean exponent change beside what might explain its direction (age and sex from
+    SUBJECT-INFO, seizure length, seizure-free exponent, share of muscle-flagged ictal windows).
+    report.py pools both cohorts and tests each trait."""
+    s = sl[sl["range"] == RANGE_NAME["exponent"]]
+    t = pd.DataFrame({"change": s.groupby("patient").ictal_minus_pre.mean(),
+                      "seizure_s": s.groupby("patient").n_ictal.mean() * WIN_S,
+                      "seizure_free_exponent": d[d.label == "interictal"].groupby("patient").exponent.median(),
+                      "muscle_pct": 100 * artifact_flags(d)[d.label == "ictal"].groupby(d.patient).mean()})
+    info = f"{DATA}/SUBJECT-INFO"
+    if os.path.exists(info):
+        i = pd.read_csv(info, sep="\t", skipinitialspace=True).dropna()
+        i.columns = ["patient", "sex", "age"]
+        t = t.join(i.set_index("patient"))
+    else:
+        print(f"\n({info} missing: rerun scripts/download.py for age and sex)")
+    return t.rename_axis("patient")
+
+
 #4. null contrast
 def null_contrast(d, sl):
     """Fake seizures in seizure-free files, each with the real seizure's length and baseline length."""
@@ -249,9 +294,10 @@ if __name__ == "__main__":
     fit_quality(d)
     pl, sl = contrasts(d)
     out = {"patient_level": pl, "seizure_level": sl, "baseline": baseline_table(d), "band_power_changes": band_changes(d, sl),
-           "regional": regional(d), "rhythm": rhythm(d, sl)}
+           "regional": regional(d), "rhythm": rhythm(d, sl),
+           "held_out": held_out(sl), "child_traits": child_traits(d, sl)}
     for name, t in out.items():
         if t is not None:
-            t.to_csv(f"{RESULTS}/{name}.csv", index=name in ("band_power_changes", "baseline"))
+            t.to_csv(f"{RESULTS}/{name}.csv", index=name in ("band_power_changes", "baseline", "child_traits"))
     if "--no-null" not in sys.argv:
         null_contrast(d, sl).to_csv(f"{RESULTS}/null_contrast.csv", index=False)

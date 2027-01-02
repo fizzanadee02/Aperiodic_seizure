@@ -140,7 +140,7 @@ chb20       -0.53          0.39                                        0.78
 chb22        0.38         -0.21                                       -0.54
 chb23        0.31          0.24                                       -0.03
 chb24       -0.31           NaN                                         NaN
-direction flips with the baseline in 4 of 12 patients
+direction flips with the baseline in 3 of 11 patients
 
 ========== BAND POWER, ictal - preictal (log10) and the spectral redistribution behind the exponent change ==========
 seizures with more power: 2-8 Hz 77/92 | 8-20 Hz 82/92 | 20-40 Hz 80/92
@@ -161,6 +161,9 @@ right temporal           -0.247  -0.620    0.127 0.709               -0.073     
 band                                                       
 fast (>= 8 Hz)        35       15          -0.08      16.09
 slow (< 8 Hz)         57       27          -0.04       4.34
+
+========== HELD-OUT SEIZURE: do a child's other seizures predict this seizure's direction? (2-20 Hz) ==========
+92 seizures, 12 patients | correct direction 82% | chance 52% (95% up to 62%) | permutation p = 0.0005
 
 ========== NULL CONTRAST, 2-20 Hz (primary) ==========
 seizures outside the null 95% interval [-0.77, 0.68]: 20 of 92 (~4.6 expected) | null SD 0.34, real SD 0.55
